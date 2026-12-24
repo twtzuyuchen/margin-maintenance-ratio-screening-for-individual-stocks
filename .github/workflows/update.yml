@@ -22,6 +22,10 @@ on:
         description: "測試用：只處理前 N 檔股票（0 = 不限制，正式跑請設 0）"
         required: false
         default: "0"
+      time_budget_minutes:
+        description: "單次執行時間預算（分鐘）；到時寫出部分結果＋檢查點，下次接續"
+        required: false
+        default: "240"
 
 permissions:
   contents: write
@@ -33,7 +37,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    # 時間預算 240 分鐘明顯小於 timeout 270：腳本會在預算內自行收尾、
+    # 寫出部分結果與檢查點（docs/scan_state.json），不再跑滿 timeout 被取消而全無產出。
+    timeout-minutes: 270
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,6 +52,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: 離線單元測試（檢查點 / 接續 / 部分結果標示）
+        run: python -m unittest discover -s tests -v
+
       - name: 執行融資維持率估算腳本
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
@@ -56,9 +65,13 @@ jobs:
           MARKETS: "twse,tpex"
           LOOKBACK_DAYS: "60"
           OUTPUT_DIR: "docs"
+          TIME_BUDGET_MINUTES: ${{ github.event.inputs.time_budget_minutes || '240' }}
         run: python scripts/fetch_margin_ratio.py
 
-      - name: Commit 並推送更新後的網頁
+      # 部分結果也要 commit：docs/ 含部分結果網頁/JSON/CSV 與檢查點 scan_state.json，
+      # 下次排程靠檢查點接續未處理股票。腳本失敗（exit 非 0）時此步驟不會執行，
+      # 舊的完整結果不會被覆寫。
+      - name: Commit 並推送更新後的網頁（含部分結果與檢查點）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
