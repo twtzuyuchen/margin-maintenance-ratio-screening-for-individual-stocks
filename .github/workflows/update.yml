@@ -2,7 +2,12 @@ name: 更新台股融資維持率篩選網頁
 
 on:
   schedule:
-    # 週一到週五 台北時間 21:30 執行（UTC 13:30），此時當日融資融券資料通常已更新
+    # 觸發式排程：週一到週五 台北時間 21:30（UTC 13:30）先輕量檢查，
+    # 符合條件才啟動/繼續全市場掃描（見 scripts/check_trigger.py）：
+    #   a) 上一輪掃描未完成 -> 接續檢查點（閘門不擋）
+    #   b) 加權指數 5 交易日跌幅 >= 8% 且冷卻已過 -> 崩盤觸發
+    #   c) 距上次啟動新一輪 >= 30 天 -> 保底執行
+    # 未觸發時直接結束，不耗 FinMind 額度。此時當日融資融券資料通常已更新。
     - cron: "30 13 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -52,10 +57,19 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: 離線單元測試（檢查點 / 接續 / 部分結果標示）
+      - name: 離線單元測試（檢查點 / 接續 / 部分結果標示 / 觸發閘門）
         run: python -m unittest discover -s tests -v
 
+      # 觸發閘門：手動觸發永遠跑；排程觸發依崩盤/保底/接續條件判定。
+      # 啟動新一輪時會寫入 docs/trigger_state.json，隨下方結果一起 commit。
+      - name: 觸發檢查（崩盤跌 8% / 30 天保底 / 掃描接續）
+        id: trigger
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: python scripts/check_trigger.py
+
       - name: 執行融資維持率估算腳本
+        if: steps.trigger.outputs.should_run == 'true'
         env:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
           MARGIN_RATIO_THRESHOLD: ${{ github.event.inputs.margin_ratio_threshold || '130' }}
@@ -71,7 +85,8 @@ jobs:
       # 部分結果也要 commit：docs/ 含部分結果網頁/JSON/CSV 與檢查點 scan_state.json，
       # 下次排程靠檢查點接續未處理股票。腳本失敗（exit 非 0）時此步驟不會執行，
       # 舊的完整結果不會被覆寫。
-      - name: Commit 並推送更新後的網頁（含部分結果與檢查點）
+      - name: Commit 並推送更新後的網頁（含部分結果、檢查點與觸發狀態）
+        if: steps.trigger.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
