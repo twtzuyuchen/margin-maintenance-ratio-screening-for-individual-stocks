@@ -52,6 +52,12 @@
  STOCK_LIMIT              測試用：只處理前 N 檔股票（0 或不設 = 不限制）
  REQUESTS_PER_HOUR        FinMind 呼叫節流速度，預設：有 token 580，沒 token 280
  OUTPUT_DIR               輸出資料夾，預設 "docs"
+ TIME_BUDGET_MINUTES      單次執行時間預算（分鐘），預設 240，須明顯小於 workflow
+                          timeout。時間到就寫出「部分結果」與檢查點狀態
+                          （OUTPUT_DIR/scan_state.json）並正常結束，下次執行接續
+                          未處理的股票，不再跑到被 timeout 取消而全無產出。
+ MAX_CYCLE_DAYS           一輪掃描（cycle）最長可跨越天數，預設 7；超過則放棄
+                          舊檢查點、重新開始新的一輪，避免結果過舊。
 """
 
 from __future__ import annotations
@@ -108,6 +114,33 @@ MARKETS = [m.strip().lower() for m in os.environ.get("MARKETS", "twse,tpex").spl
 STOCK_LIMIT = env_int("STOCK_LIMIT", 0)
 REQUESTS_PER_HOUR = env_int("REQUESTS_PER_HOUR", 580 if FINMIND_TOKEN else 280)
 OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "docs")
+TIME_BUDGET_MINUTES = env_float("TIME_BUDGET_MINUTES", 240.0)
+MAX_CYCLE_DAYS = env_float("MAX_CYCLE_DAYS", 7.0)
+STATE_FILENAME = "scan_state.json"
+MAX_ATTEMPTS_PER_STOCK = 3  # 同一檔連續處理失敗達此次數才放棄，避免一檔卡住整輪接續
+
+
+class TimeBudgetExceeded(Exception):
+    """時間預算用完：呼叫端應寫出部分結果與檢查點後正常結束，而非被 timeout 取消。"""
+
+
+# main() 啟動時設定（time.monotonic() 基準）；None 表示不設預算（例如單元測試直接呼叫）。
+_DEADLINE_MONOTONIC: Optional[float] = None
+
+
+def _remaining_budget_sec() -> Optional[float]:
+    if _DEADLINE_MONOTONIC is None:
+        return None
+    return _DEADLINE_MONOTONIC - time.monotonic()
+
+
+def _sleep_within_budget(seconds: float, reason: str = ""):
+    """睡 seconds 秒；若睡完會超過時間預算，改拋 TimeBudgetExceeded 讓主流程收尾。"""
+    remaining = _remaining_budget_sec()
+    if remaining is not None and seconds >= remaining:
+        raise TimeBudgetExceeded(
+            f"等待 {seconds:.0f}s（{reason}）將超過時間預算（剩餘 {remaining:.0f}s）")
+    time.sleep(seconds)
 
 DEFAULT_FINANCING_RATIO = 0.6   # 一般上市櫃普通股融資成數（自備四成）
 ETF_FINANCING_RATIO = 0.9       # ETF 融資成數（多數為九成，僅為概略假設）
@@ -153,12 +186,15 @@ def finmind_get(dataset: str, data_id: str = "", start_date: str = "",
         params.update(extra)
 
     for attempt in range(1, max_retries + 1):
+        remaining = _remaining_budget_sec()
+        if remaining is not None and remaining <= 0:
+            raise TimeBudgetExceeded(f"時間預算已用完（{dataset} {data_id} 尚未呼叫）")
         _limiter.wait()
         try:
             resp = _session.get(FINMIND_BASE_URL, params=params, timeout=30)
         except requests.RequestException as exc:
             print(f"  [warn] request error ({dataset} {data_id}): {exc}, retry {attempt}/{max_retries}")
-            time.sleep(min(30 * attempt, 180))
+            _sleep_within_budget(min(30 * attempt, 180), 'request error retry')
             continue
 
         if resp.status_code == 200:
@@ -166,23 +202,23 @@ def finmind_get(dataset: str, data_id: str = "", start_date: str = "",
                 payload = resp.json()
             except ValueError:
                 print(f"  [warn] non-JSON response for {dataset} {data_id}, retry")
-                time.sleep(10)
+                _sleep_within_budget(10, 'non-JSON retry')
                 continue
             msg = str(payload.get("msg", ""))
             if "reach api request limit" in msg.lower() or payload.get("status") == 402:
                 wait_s = _seconds_to_next_hour() + 30
                 print(f"  [rate-limit] hit FinMind hourly limit, sleeping {wait_s:.0f}s until next window...")
-                time.sleep(wait_s)
+                _sleep_within_budget(wait_s, 'FinMind hourly rate limit')
                 continue
             return payload.get("data", [])
         elif resp.status_code in (429, 402):
             wait_s = _seconds_to_next_hour() + 30
             print(f"  [rate-limit] HTTP {resp.status_code}, sleeping {wait_s:.0f}s...")
-            time.sleep(wait_s)
+            _sleep_within_budget(wait_s, 'FinMind hourly rate limit')
             continue
         else:
             print(f"  [warn] HTTP {resp.status_code} for {dataset} {data_id}, retry {attempt}/{max_retries}")
-            time.sleep(min(15 * attempt, 120))
+            _sleep_within_budget(min(15 * attempt, 120), 'HTTP error retry')
             continue
 
     print(f"  [error] giving up on {dataset} {data_id} after {max_retries} retries")
@@ -453,9 +489,245 @@ def process_stock(info: dict, lookback_days: int) -> Optional[StockResult]:
     )
 
 
+# --------------------------------------------------------------------------
+# 檢查點（分段執行 / 接續）與優先順序
+# --------------------------------------------------------------------------
+
+def scan_params() -> dict:
+    """影響掃描結果的參數指紋；參數不同就不能接續舊檢查點，須重新開始一輪。"""
+    return {
+        "threshold": MARGIN_RATIO_THRESHOLD,
+        "lookback_days": LOOKBACK_DAYS,
+        "markets": MARKETS,
+        "price_min": PRICE_MIN,
+        "price_max": PRICE_MAX,
+        "stock_limit": STOCK_LIMIT,
+    }
+
+
+def order_candidates(candidates: list, bulk_snapshot: dict, priority_ids=()) -> list:
+    """決定處理順序，讓「部分結果」也先涵蓋最值得看的股票：
+
+    1. 上一輪完整結果中已符合門檻者（最可能仍接近／低於門檻）優先；
+    2. 其次依官方 bulk 快照的融資餘額市值（餘額張數 × 收盤價）由大到小，
+       融資部位越大、維持率惡化時影響面越大；
+    3. 無快照資料者排最後；同分以代號排序，確保順序穩定可重現。
+    """
+    priority = set(priority_ids or ())
+
+    def key(info):
+        sid = info["stock_id"]
+        snap = bulk_snapshot.get(sid) or {}
+        balance, close = snap.get("balance"), snap.get("close")
+        margin_value = balance * close if balance is not None and close is not None else None
+        return (
+            0 if sid in priority else 1,
+            0 if margin_value is not None else 1,
+            -(margin_value or 0),
+            sid,
+        )
+
+    return sorted(candidates, key=key)
+
+
+def load_state(output_dir: str) -> Optional[dict]:
+    path = os.path.join(output_dir, STATE_FILENAME)
+    try:
+        with open(path, encoding="utf-8") as f:
+            state = json.load(f)
+        return state if isinstance(state, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def save_state(state: dict, output_dir: str):
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, STATE_FILENAME)
+    tmp_path = path + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_path, path)  # 原子寫入，避免中斷留下半份狀態檔
+
+
+def _result_from_dict(d: dict) -> StockResult:
+    return StockResult(
+        stock_id=d["stock_id"], stock_name=d.get("stock_name", ""),
+        market=d.get("market", ""), industry=d.get("industry", ""),
+        close_price=d["close_price"], margin_balance_lots=d["margin_balance_lots"],
+        est_cost=d["est_cost"], financing_ratio=d["financing_ratio"],
+        ratio_pct=d["ratio_pct"], note=d.get("note", ""),
+    )
+
+
+def read_previous_complete(output_dir: str) -> Optional[dict]:
+    """讀既有輸出中的「上一輪完整結果」，供部分結果期間保留對照、不被默默覆蓋遺失。
+
+    舊格式 JSON 沒有 progress 欄位，視為完整結果。
+    """
+    path = os.path.join(output_dir, "margin_ratio_alert.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return None
+    progress = data.get("progress") or {}
+    if progress and not progress.get("complete"):
+        return data.get("previous_complete")
+    return {
+        "generated_at": data.get("generated_at"),
+        "count": data.get("count", len(data.get("stocks", []))),
+        "stocks": data.get("stocks", []),
+    }
+
+
+def plan_cycle(state: Optional[dict], candidates: list, params: dict,
+               now: datetime, previous_complete: Optional[dict] = None) -> dict:
+    """決定本輪是接續舊檢查點還是重新開始，並算出待處理清單與覆蓋率分母。"""
+    candidate_ids = [c["stock_id"] for c in candidates]
+    candidate_id_set = set(candidate_ids)
+
+    resume = False
+    if state and not state.get("complete") and state.get("params") == params:
+        try:
+            cycle_started = datetime.fromisoformat(state["cycle_started_at"])
+            resume = (now - cycle_started).total_seconds() <= MAX_CYCLE_DAYS * 86400
+        except (KeyError, TypeError, ValueError):
+            resume = False
+
+    if resume:
+        processed_ids = set(state.get("processed_ids", [])) & candidate_id_set
+        alerts, seen = [], set()
+        for d in state.get("alerts", []):
+            if d.get("stock_id") in processed_ids and d["stock_id"] not in seen:
+                alerts.append(_result_from_dict(d))
+                seen.add(d["stock_id"])
+        attempts = {k: v for k, v in (state.get("attempts") or {}).items()
+                    if k in candidate_id_set}
+        return {
+            "resume": True,
+            "cycle_started_at": state["cycle_started_at"],
+            "processed_ids": processed_ids,
+            "alerts": alerts,
+            "attempts": attempts,
+            "remaining": [c for c in candidates if c["stock_id"] not in processed_ids],
+            "total": len(candidate_ids),
+            "previous_complete": state.get("previous_complete") or previous_complete,
+        }
+
+    return {
+        "resume": False,
+        "cycle_started_at": now.isoformat(),
+        "processed_ids": set(),
+        "alerts": [],
+        "attempts": {},
+        "remaining": list(candidates),
+        "total": len(candidate_ids),
+        "previous_complete": previous_complete,
+    }
+
+
+def process_candidates(remaining: list, *, process_fn, deadline_monotonic: float,
+                       alerts: list, processed_ids: set, attempts: dict,
+                       threshold: float, price_min=None, price_max=None,
+                       clock=time.monotonic) -> dict:
+    """在時間預算內逐檔處理；預算用完或單檔失敗都不會讓整輪產出消失。
+
+    - 時間到：停止並回報 complete=False，已完成部分由呼叫端寫出部分結果。
+    - 單檔例外：記錄 attempts，下次接續重試；連續失敗達 MAX_ATTEMPTS_PER_STOCK
+      才標記為已處理（放棄該檔），避免一檔永久卡住整輪。
+    """
+    alert_ids = {r.stock_id for r in alerts}
+    newly_processed = 0
+    stopped_reason = ""
+
+    for info in remaining:
+        if clock() >= deadline_monotonic:
+            stopped_reason = "time_budget"
+            break
+        sid = info["stock_id"]
+        try:
+            res = process_fn(info)
+        except TimeBudgetExceeded:
+            stopped_reason = "time_budget"
+            break
+        except Exception:
+            attempts[sid] = attempts.get(sid, 0) + 1
+            print(f"  [warn] {sid} 處理失敗（第 {attempts[sid]} 次）：\n{traceback.format_exc()}")
+            if attempts[sid] >= MAX_ATTEMPTS_PER_STOCK:
+                processed_ids.add(sid)
+                newly_processed += 1
+                print(f"  [warn] {sid} 連續失敗達 {MAX_ATTEMPTS_PER_STOCK} 次，本輪放棄該檔")
+            continue
+
+        processed_ids.add(sid)
+        newly_processed += 1
+        if res is not None:
+            if price_min is not None and res.close_price < price_min:
+                res = None
+            elif price_max is not None and res.close_price > price_max:
+                res = None
+        if res is not None and res.ratio_pct < threshold and sid not in alert_ids:
+            alerts.append(res)
+            alert_ids.add(sid)
+            print(f"  {sid} {info.get('stock_name', '')} → 估算維持率 {res.ratio_pct:.1f}%  ← 符合門檻")
+        if newly_processed % 50 == 0:
+            print(f"  本次已處理 {newly_processed} 檔（累積符合 {len(alerts)} 檔）...")
+
+    complete = all(c["stock_id"] in processed_ids for c in remaining)
+    if complete:
+        stopped_reason = ""
+    elif not stopped_reason:
+        stopped_reason = "pending_retries"
+    return {
+        "alerts": alerts,
+        "processed_ids": processed_ids,
+        "attempts": attempts,
+        "newly_processed": newly_processed,
+        "complete": complete,
+        "stopped_reason": stopped_reason,
+    }
+
+
+def build_progress(plan: dict, outcome: dict, now: datetime) -> dict:
+    # processed_ids 已在 plan 階段與本輪候選清單取交集，outcome 只會再增加，
+    # 故覆蓋率分子直接用 outcome 的已處理數（上限為 total）。
+    processed = min(len(outcome["processed_ids"]), plan["total"])
+    total = plan["total"]
+    return {
+        "complete": outcome["complete"],
+        "processed": processed,
+        "total": total,
+        "remaining": total - processed,
+        "coverage_pct": round(processed / total * 100, 1) if total else 100.0,
+        "cycle_started_at": plan["cycle_started_at"],
+        "updated_at": now.isoformat(),
+        "stopped_reason": outcome["stopped_reason"],
+    }
+
+
+def make_state(plan: dict, outcome: dict, progress: dict, params: dict) -> dict:
+    return {
+        "version": 1,
+        "complete": progress["complete"],
+        "params": params,
+        "cycle_started_at": plan["cycle_started_at"],
+        "updated_at": progress["updated_at"],
+        "processed_ids": sorted(outcome["processed_ids"]),
+        "attempts": outcome["attempts"],
+        "alerts": [r.__dict__ for r in outcome["alerts"]],
+        "progress": progress,
+        # 完整結果產出後即取代舊結果，不再保留 previous_complete；
+        # 部分結果期間則保留，讓舊完整清單仍可在 JSON 中查到。
+        "previous_complete": None if progress["complete"] else plan.get("previous_complete"),
+    }
+
+
 def main():
+    global _DEADLINE_MONOTONIC
     started = datetime.now(TAIPEI_TZ)
+    _DEADLINE_MONOTONIC = time.monotonic() + TIME_BUDGET_MINUTES * 60
     print(f"===== 台股個股融資維持率估算開始 {started.isoformat()} =====")
+    print(f"時間預算: {TIME_BUDGET_MINUTES:.0f} 分鐘（到時寫出部分結果＋檢查點，下次接續）")
     print(f"門檻: < {MARGIN_RATIO_THRESHOLD}%　回推天數: {LOOKBACK_DAYS}　市場: {MARKETS}")
     print(f"股價區間篩選: PRICE_MIN={PRICE_MIN} PRICE_MAX={PRICE_MAX}")
     print(f"FinMind token: {'已設定' if FINMIND_TOKEN else '未設定（匿名，速率較低）'}　"
@@ -502,75 +774,127 @@ def main():
                     continue
         candidates.append(info)
 
+    # 優先順序：上一輪完整結果的符合檔優先，其次融資餘額市值大者（見 order_candidates）
+    previous_complete = read_previous_complete(OUTPUT_DIR)
+    priority_ids = [s.get("stock_id") for s in (previous_complete or {}).get("stocks", [])]
+    candidates = order_candidates(candidates, bulk_snapshot, priority_ids)
+
     if STOCK_LIMIT and STOCK_LIMIT > 0:
         candidates = candidates[:STOCK_LIMIT]
 
     print(f"      預先篩選跳過 {skipped_prefilter} 檔（無融資餘額 / 不在股價區間）")
-    print(f"[3/4] 需向 FinMind 查詢的股票共 {len(candidates)} 檔"
-          f"（預估約 {len(candidates) * 2 / max(REQUESTS_PER_HOUR, 1):.1f} 小時，"
-          f"視實際回應狀況可能更久）")
+    if not candidates:
+        # 候選清單為空多半是資料來源異常；不要用空結果覆寫舊的完整結果。
+        print("[error] 預先篩選後候選股票為 0 檔，保留既有輸出、不覆寫。")
+        sys.exit(1)
 
-    results: list = []
-    for idx, info in enumerate(candidates, 1):
-        try:
-            res = process_stock(info, LOOKBACK_DAYS)
-        except Exception:
-            print(f"  [warn] {info['stock_id']} 處理失敗：\n{traceback.format_exc()}")
-            res = None
+    params = scan_params()
+    plan = plan_cycle(load_state(OUTPUT_DIR), candidates, params, started, previous_complete)
+    if plan["resume"]:
+        print(f"[3/4] 接續上一輪檢查點（開始於 {plan['cycle_started_at']}）："
+              f"已處理 {len(plan['processed_ids'])}/{plan['total']} 檔，"
+              f"本次待處理 {len(plan['remaining'])} 檔")
+    else:
+        print(f"[3/4] 開始新的一輪掃描：需向 FinMind 查詢共 {len(candidates)} 檔"
+              f"（預估約 {len(candidates) * 2 / max(REQUESTS_PER_HOUR, 1):.1f} 小時，"
+              f"超過時間預算的部分由下次執行接續）")
 
-        if res is not None:
-            if PRICE_MIN is not None and res.close_price < PRICE_MIN:
-                res = None
-            elif PRICE_MAX is not None and res.close_price > PRICE_MAX:
-                res = None
+    outcome = process_candidates(
+        plan["remaining"],
+        process_fn=lambda info: process_stock(info, LOOKBACK_DAYS),
+        deadline_monotonic=_DEADLINE_MONOTONIC,
+        alerts=plan["alerts"],
+        processed_ids=set(plan["processed_ids"]),
+        attempts=dict(plan["attempts"]),
+        threshold=MARGIN_RATIO_THRESHOLD,
+        price_min=PRICE_MIN,
+        price_max=PRICE_MAX,
+    )
+    progress = build_progress(plan, outcome, datetime.now(TAIPEI_TZ))
+    results = sorted(outcome["alerts"], key=lambda r: r.ratio_pct)
 
-        if res is not None and res.ratio_pct < MARGIN_RATIO_THRESHOLD:
-            results.append(res)
-            print(f"  [{idx}/{len(candidates)}] {info['stock_id']} {info['stock_name']} "
-                  f"→ 估算維持率 {res.ratio_pct:.1f}%  ← 符合門檻")
-        elif idx % 50 == 0 or idx == len(candidates):
-            print(f"  [{idx}/{len(candidates)}] 進度中...（目前累積 {len(results)} 檔符合）")
+    if outcome["newly_processed"] == 0 and not progress["complete"]:
+        # 本次毫無進展（例如一開始就撞到 FinMind 額度上限）：保留舊輸出與舊檢查點，
+        # 以失敗結束讓 workflow 紅燈，而不是用空的部分結果覆寫完整結果。
+        print("[error] 本次執行未處理任何股票（可能為 FinMind 額度上限），"
+              "保留既有輸出與檢查點、不覆寫。")
+        sys.exit(2)
 
-    results.sort(key=lambda r: r.ratio_pct)
+    if progress["complete"]:
+        print(f"[4/4] 本輪掃描完整完成（覆蓋率 100%），"
+              f"共 {len(results)} 檔估算融資維持率 < {MARGIN_RATIO_THRESHOLD}%")
+    else:
+        print(f"[4/4] 時間預算內先寫出部分結果：覆蓋率 {progress['coverage_pct']}%"
+              f"（已處理 {progress['processed']}/{progress['total']} 檔，"
+              f"剩 {progress['remaining']} 檔下次接續），"
+              f"目前累積 {len(results)} 檔符合門檻")
 
-    print(f"[4/4] 完成，共 {len(results)} 檔股票估算融資維持率 < {MARGIN_RATIO_THRESHOLD}%")
-    write_outputs(results, started)
+    write_outputs(results, started, progress=progress,
+                  previous_complete=None if progress["complete"] else plan.get("previous_complete"))
+    save_state(make_state(plan, outcome, progress, params), OUTPUT_DIR)
+    print(f"檢查點已寫入 {os.path.join(OUTPUT_DIR, STATE_FILENAME)}"
+          f"（complete={progress['complete']}）")
 
 
-def write_outputs(results: list, started: datetime):
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+def _default_progress(results_count: int, started: datetime) -> dict:
+    return {"complete": True, "processed": results_count, "total": results_count,
+            "remaining": 0, "coverage_pct": 100.0,
+            "cycle_started_at": started.isoformat(), "updated_at": started.isoformat(),
+            "stopped_reason": ""}
 
-    # 1) JSON（給下次比對 / 其他程式使用）
-    json_path = os.path.join(OUTPUT_DIR, "margin_ratio_alert.json")
+
+def write_outputs(results: list, started: datetime, progress: Optional[dict] = None,
+                  previous_complete: Optional[dict] = None,
+                  output_dir: Optional[str] = None):
+    output_dir = output_dir or OUTPUT_DIR
+    progress = progress or _default_progress(len(results), started)
+    os.makedirs(output_dir, exist_ok=True)
+    completeness = "完整結果" if progress["complete"] else "部分結果"
+
+    # 1) JSON（給下次比對 / 其他程式使用）；progress 明確標示完整性與覆蓋率，
+    #    部分結果期間另保留 previous_complete，舊完整清單不被默默覆蓋遺失。
+    json_path = os.path.join(output_dir, "margin_ratio_alert.json")
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump({
             "generated_at": started.isoformat(),
             "threshold": MARGIN_RATIO_THRESHOLD,
             "lookback_days": LOOKBACK_DAYS,
             "count": len(results),
+            "progress": progress,
+            "previous_complete": previous_complete,
             "stocks": [r.__dict__ for r in results],
         }, f, ensure_ascii=False, indent=2)
 
-    # 2) CSV
-    csv_path = os.path.join(OUTPUT_DIR, "margin_ratio_alert.csv")
+    # 2) CSV：部分結果時第一行加註解標示覆蓋率（即使 0 列也看得到），
+    #    且每列多「結果完整性 / 覆蓋率(%)」兩欄，避免被當成完整清單使用。
+    csv_path = os.path.join(output_dir, "margin_ratio_alert.csv")
     with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
+        if not progress["complete"]:
+            f.write(f"# 部分結果：覆蓋率 {progress['coverage_pct']}%"
+                    f"（已處理 {progress['processed']}/{progress['total']} 檔，"
+                    f"剩 {progress['remaining']} 檔尚未處理，下次排程接續）\n")
         writer = csv.writer(f)
         writer.writerow(["股票代號", "股票名稱", "市場", "產業別", "收盤價", "融資餘額(張)",
-                          "估計融資成本", "融資成數", "估算融資維持率(%)", "備註"])
+                          "估計融資成本", "融資成數", "估算融資維持率(%)", "備註",
+                          "結果完整性", "覆蓋率(%)"])
         for r in results:
             writer.writerow([r.stock_id, r.stock_name, r.market, r.industry, r.close_price,
                               r.margin_balance_lots, r.est_cost, r.financing_ratio,
-                              r.ratio_pct, r.note])
+                              r.ratio_pct, r.note, completeness, progress["coverage_pct"]])
 
     # 3) HTML 網頁
-    html_path = os.path.join(OUTPUT_DIR, "index.html")
+    html_path = os.path.join(output_dir, "index.html")
     with open(html_path, "w", encoding="utf-8") as f:
-        f.write(render_html(results, started))
+        f.write(render_html(results, started, progress=progress,
+                            previous_complete=previous_complete))
 
-    print(f"輸出完成: {html_path}, {csv_path}, {json_path}")
+    print(f"輸出完成（{completeness}，覆蓋率 {progress['coverage_pct']}%）: "
+          f"{html_path}, {csv_path}, {json_path}")
 
 
-def render_html(results: list, started: datetime) -> str:
+def render_html(results: list, started: datetime, progress: Optional[dict] = None,
+                previous_complete: Optional[dict] = None) -> str:
+    progress = progress or _default_progress(len(results), started)
     rows_html = []
     for r in results:
         note_html = f'<span class="note">{escape(r.note)}</span>' if r.note else ""
@@ -590,6 +914,22 @@ def render_html(results: list, started: datetime) -> str:
         </tr>""")
 
     updated_str = started.strftime("%Y-%m-%d %H:%M (台北時間)")
+
+    if progress["complete"]:
+        progress_html = (
+            f'<div class="progress complete">完整結果：本輪已處理全部 '
+            f'{progress["total"]} 檔候選股票（覆蓋率 100%）。</div>')
+    else:
+        prev_html = ""
+        if previous_complete:
+            prev_html = (f'上一輪完整結果產生於 {escape(previous_complete.get("generated_at") or "未知")}，'
+                         f'共 {previous_complete.get("count", 0)} 檔，完整清單保留於 '
+                         f'margin_ratio_alert.json 的 previous_complete 欄位。')
+        progress_html = (
+            f'<div class="progress partial"><b>部分結果：覆蓋率 {progress["coverage_pct"]}%</b>'
+            f'（已處理 {progress["processed"]}/{progress["total"]} 檔，'
+            f'尚有 {progress["remaining"]} 檔未處理，將由下次排程接續）。'
+            f'本頁清單僅涵蓋已處理部分，<b>不是全市場完整篩選結果</b>。{prev_html}</div>')
 
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -615,6 +955,10 @@ def render_html(results: list, started: datetime) -> str:
     padding: 14px 16px; font-size: 0.85rem; color: var(--muted); line-height:1.6; margin-bottom: 22px;
   }}
   .disclaimer b {{ color: var(--mid); }}
+  .progress {{ border-radius: 10px; padding: 12px 16px; font-size: 0.9rem;
+    line-height:1.6; margin-bottom: 18px; border: 1px solid var(--border); }}
+  .progress.partial {{ background: rgba(255,180,84,0.12); border-color: var(--mid); }}
+  .progress.complete {{ background: rgba(61,220,151,0.10); border-color: var(--good); }}
   .stat-row {{ display:flex; gap:12px; margin-bottom: 18px; flex-wrap: wrap; }}
   .stat {{
     background: var(--panel); border:1px solid var(--border); border-radius: 10px;
@@ -643,6 +987,8 @@ def render_html(results: list, started: datetime) -> str:
   <div class="meta">更新時間：{updated_str}　｜　篩選門檻：估算維持率 &lt; {MARGIN_RATIO_THRESHOLD:.0f}%　｜
     資料來源：<a href="https://finmindtrade.com/" target="_blank" rel="noopener">FinMind API</a></div>
 
+  {progress_html}
+
   <div class="disclaimer">
     <b>請注意：</b>台灣證交所／櫃買中心只公布「大盤」融資維持率，並未公布個股數值。
     本頁的「個股融資維持率」是用近期融資買進與收盤價，以<b>加權平均成本法</b>回推估算
@@ -654,10 +1000,11 @@ def render_html(results: list, started: datetime) -> str:
     <div class="stat"><div class="n">{len(results)}</div><div class="l">符合篩選檔數</div></div>
     <div class="stat"><div class="n">{MARGIN_RATIO_THRESHOLD:.0f}%</div><div class="l">篩選門檻</div></div>
     <div class="stat"><div class="n">{started.strftime('%m/%d')}</div><div class="l">資料日期</div></div>
+    <div class="stat"><div class="n">{progress['coverage_pct']:.1f}%</div><div class="l">覆蓋率（{progress['processed']}/{progress['total']} 檔）</div></div>
   </div>
 
   <div class="table-wrap">
-  {"" if results else '<div class="empty">目前沒有符合條件（估算維持率 < ' + f'{MARGIN_RATIO_THRESHOLD:.0f}' + '%）的股票。</div>'}
+  {"" if results else '<div class="empty">' + ('已處理部分中' if not progress['complete'] else '') + '目前沒有符合條件（估算維持率 < ' + f'{MARGIN_RATIO_THRESHOLD:.0f}' + '%）的股票。</div>'}
   {"" if not results else '''
   <table>
     <thead><tr>
