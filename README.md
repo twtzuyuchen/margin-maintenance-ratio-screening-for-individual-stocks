@@ -1,7 +1,8 @@
 # 台股個股融資維持率篩選（FinMind API + GitHub Actions + GitHub Pages）
 
 自動抓取 FinMind API 的台股融資資料，估算「個股融資維持率」，篩選出低於門檻
-（預設 130%）的股票，每個交易日排程更新，並用 GitHub Pages 呈現成網頁表格。
+（預設 130%）的股票，採觸發式排程更新（大盤大跌或每月保底時才掃描，見下方
+「排程時間」），並用 GitHub Pages 呈現成網頁表格。
 
 > **重要：這是估算值，不是官方數字。** 台灣證交所／櫃買中心只公布「大盤」融資維持率，
 > 並未公布個股數值，因為維持率牽涉每筆融資的實際成本，這只有券商知道。本專案用
@@ -21,8 +22,8 @@
 4. 篩選出估算維持率 < 130%（可調整）的股票，輸出成一個網頁表格
    （`docs/index.html`，同時也會產生 `docs/margin_ratio_alert.csv` /
    `.json` 供下載）。
-5. 用 GitHub Actions 排程（週一到週五台北時間 21:30，也就是台股當日融資資料
-   通常已經更新之後）自動重新執行、更新網頁，並用 GitHub Pages 對外呈現。
+5. 用 GitHub Actions 觸發式排程（週一到週五台北時間 21:30 先輕量檢查，
+   符合觸發條件才掃描）自動重新執行、更新網頁，並用 GitHub Pages 對外呈現。
 
 ## 執行時間會很長，這是正常的
 
@@ -150,12 +151,30 @@ git push
 修改 `.github/workflows/update.yml` 裡 `env:` 區塊，或修改
 `scripts/fetch_margin_ratio.py` 檔頭註解列出的環境變數。
 
-## 排程時間
+## 排程時間（觸發式）
 
-預設是週一到週五台北時間 **21:30**（`cron: "30 13 * * 1-5"`，UTC 時間），
-這個時間點台股當日的融資融券資料通常已經公布更新。如果想改時間，
-修改 `update.yml` 裡的 `cron` 表達式即可（cron 用的是 UTC 時間，
-台北時間 = UTC + 8 小時）。
+全市場掃描很耗 FinMind 額度，所以不每天跑。排程是週一到週五台北時間
+**21:30**（`cron: "30 13 * * 1-5"`，UTC 時間；此時當日融資融券資料通常已公布）
+先跑輕量檢查 `scripts/check_trigger.py`，符合任一條件才啟動/繼續掃描，
+否則直接結束、不耗額度：
+
+- **接續**：上一輪掃描未完成（`docs/scan_state.json` 檢查點未完成）→
+  接續未處理股票，閘門不擋。
+- **崩盤觸發**：加權指數收盤較 5 個交易日前跌幅 ≥ 8%，且距上次崩盤觸發
+  已超過 10 個交易日冷卻（避免跌勢中天天全量掃描）。指數資料抓 Yahoo
+  Finance（^TWII），失敗時 fallback 台灣證交所 FMTQIK。
+- **保底**：距上次啟動新一輪掃描 ≥ 30 天（含首次無狀態紀錄）→ 跑一次，
+  確保資料不至於無限期過舊、程式也定期被驗證還活著。保底執行不會重置
+  崩盤冷卻。
+
+觸發狀態記錄在 `docs/trigger_state.json`（上次啟動日、上次崩盤觸發日、原因），
+啟動新一輪時寫入、隨掃描結果一起 commit；掃描失敗時狀態不會被提交，
+隔天重新判定。手動觸發（`workflow_dispatch`）永遠執行，不受閘門限制，
+也不更新觸發狀態。
+
+代價：平常沒觸發時網頁資料會停在上次掃描的結果（頁面上有產出日期與
+完整性標示），這是省額度與資料新鮮度之間的取捨。如果想改檢查時間，
+修改 `update.yml` 裡的 `cron` 表達式即可（cron 用 UTC，台北 = UTC + 8）。
 
 ## 本機測試（選用）
 
@@ -175,11 +194,14 @@ python scripts/fetch_margin_ratio.py
 .
 ├── .github/workflows/update.yml   # GitHub Actions 排程設定
 ├── scripts/fetch_margin_ratio.py  # 主程式：抓資料、估算、產生網頁
+├── scripts/check_trigger.py       # 觸發閘門：崩盤跌 8% / 30 天保底 / 接續判定
 ├── requirements.txt
 ├── docs/                          # GitHub Pages 網站根目錄（自動產生/更新）
 │   ├── index.html                 # 篩選結果網頁
 │   ├── margin_ratio_alert.csv     # 篩選結果 CSV
-│   └── margin_ratio_alert.json    # 篩選結果 JSON
+│   ├── margin_ratio_alert.json    # 篩選結果 JSON
+│   ├── scan_state.json            # 掃描檢查點（部分結果接續用）
+│   └── trigger_state.json         # 觸發狀態（上次啟動/崩盤觸發日）
 └── README.md
 ```
 
