@@ -1,336 +1,19 @@
 {
-  "generated_at": "2026-12-25T03:38:14.461805+08:00",
+  "generated_at": "2026-12-26T03:25:55.040115+08:00",
   "threshold": 130.0,
   "lookback_days": 60,
-  "count": 315,
+  "count": 497,
   "progress": {
-    "complete": false,
-    "processed": 1155,
+    "complete": true,
+    "processed": 2409,
     "total": 2409,
-    "remaining": 1254,
-    "coverage_pct": 47.9,
+    "remaining": 0,
+    "coverage_pct": 100.0,
     "cycle_started_at": "2026-12-25T03:38:14.461805+08:00",
-    "updated_at": "2026-12-25T07:38:15.952246+08:00",
-    "stopped_reason": "time_budget"
+    "updated_at": "2026-12-26T07:03:40.386235+08:00",
+    "stopped_reason": ""
   },
-  "previous_complete": {
-    "generated_at": "2026-10-20T21:56:57.915745+08:00",
-    "count": 26,
-    "stocks": [
-      {
-        "stock_id": "2236",
-        "stock_name": "百達-KY",
-        "market": "twse",
-        "industry": "汽車工業",
-        "close_price": 83.7,
-        "margin_balance_lots": 13049.0,
-        "est_cost": 154.64,
-        "financing_ratio": 0.6,
-        "ratio_pct": 90.21,
-        "note": "@ "
-      },
-      {
-        "stock_id": "00861",
-        "stock_name": "元大全球未來通訊",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 82.1,
-        "margin_balance_lots": 36.0,
-        "est_cost": 89.38,
-        "financing_ratio": 0.9,
-        "ratio_pct": 102.06,
-        "note": " "
-      },
-      {
-        "stock_id": "5904",
-        "stock_name": "寶雅*",
-        "market": "tpex",
-        "industry": "居家生活類",
-        "close_price": 73.0,
-        "margin_balance_lots": 6141.0,
-        "est_cost": 117.19,
-        "financing_ratio": 0.6,
-        "ratio_pct": 103.82,
-        "note": "!"
-      },
-      {
-        "stock_id": "00876",
-        "stock_name": "元大全球5G",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 83.7,
-        "margin_balance_lots": 4.0,
-        "est_cost": 89.22,
-        "financing_ratio": 0.9,
-        "ratio_pct": 104.24,
-        "note": " "
-      },
-      {
-        "stock_id": "00733",
-        "stock_name": "富邦臺灣中小",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 71.65,
-        "margin_balance_lots": 64.0,
-        "est_cost": 75.75,
-        "financing_ratio": 0.9,
-        "ratio_pct": 105.1,
-        "note": " "
-      },
-      {
-        "stock_id": "00830",
-        "stock_name": "國泰費城半導體",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 81.0,
-        "margin_balance_lots": 9240.0,
-        "est_cost": 84.86,
-        "financing_ratio": 0.9,
-        "ratio_pct": 106.05,
-        "note": " "
-      },
-      {
-        "stock_id": "00735",
-        "stock_name": "國泰臺韓科技",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 96.0,
-        "margin_balance_lots": 2518.0,
-        "est_cost": 100.1,
-        "financing_ratio": 0.9,
-        "ratio_pct": 106.56,
-        "note": " "
-      },
-      {
-        "stock_id": "00661",
-        "stock_name": "元大日經225",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 83.15,
-        "margin_balance_lots": 4.0,
-        "est_cost": 86.63,
-        "financing_ratio": 0.9,
-        "ratio_pct": 106.64,
-        "note": " "
-      },
-      {
-        "stock_id": "00690",
-        "stock_name": "兆豐藍籌30",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 77.0,
-        "margin_balance_lots": 81.0,
-        "est_cost": 80.11,
-        "financing_ratio": 0.9,
-        "ratio_pct": 106.8,
-        "note": " "
-      },
-      {
-        "stock_id": "00692",
-        "stock_name": "富邦公司治理",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 92.45,
-        "margin_balance_lots": 72.0,
-        "est_cost": 95.62,
-        "financing_ratio": 0.9,
-        "ratio_pct": 107.43,
-        "note": " "
-      },
-      {
-        "stock_id": "0050",
-        "stock_name": "元大台灣50",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 107.25,
-        "margin_balance_lots": 24187.0,
-        "est_cost": 109.73,
-        "financing_ratio": 0.9,
-        "ratio_pct": 108.6,
-        "note": " "
-      },
-      {
-        "stock_id": "00762",
-        "stock_name": "元大全球AI",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 111.6,
-        "margin_balance_lots": 79.0,
-        "est_cost": 114.14,
-        "financing_ratio": 0.9,
-        "ratio_pct": 108.64,
-        "note": " "
-      },
-      {
-        "stock_id": "00757",
-        "stock_name": "統一FANG+",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 144.1,
-        "margin_balance_lots": 534.0,
-        "est_cost": 144.22,
-        "financing_ratio": 0.9,
-        "ratio_pct": 111.02,
-        "note": " "
-      },
-      {
-        "stock_id": "00850",
-        "stock_name": "元大臺灣ESG永續",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 91.8,
-        "margin_balance_lots": 19.0,
-        "est_cost": 91.61,
-        "financing_ratio": 0.9,
-        "ratio_pct": 111.35,
-        "note": " "
-      },
-      {
-        "stock_id": "00662",
-        "stock_name": "富邦NASDAQ",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 123.2,
-        "margin_balance_lots": 1791.0,
-        "est_cost": 122.76,
-        "financing_ratio": 0.9,
-        "ratio_pct": 111.51,
-        "note": " "
-      },
-      {
-        "stock_id": "00646",
-        "stock_name": "元大S&P500",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 79.0,
-        "margin_balance_lots": 58.0,
-        "est_cost": 77.65,
-        "financing_ratio": 0.9,
-        "ratio_pct": 113.05,
-        "note": " "
-      },
-      {
-        "stock_id": "8096",
-        "stock_name": "擎亞",
-        "market": "tpex",
-        "industry": "電子通路業",
-        "close_price": 83.4,
-        "margin_balance_lots": 16599.0,
-        "est_cost": 121.6,
-        "financing_ratio": 0.6,
-        "ratio_pct": 114.31,
-        "note": "X"
-      },
-      {
-        "stock_id": "006203",
-        "stock_name": "元大MSCI台灣",
-        "market": "twse",
-        "industry": "ETF",
-        "close_price": 193.8,
-        "margin_balance_lots": 2.0,
-        "est_cost": 188.1,
-        "financing_ratio": 0.9,
-        "ratio_pct": 114.48,
-        "note": " "
-      },
-      {
-        "stock_id": "6720",
-        "stock_name": "久昌",
-        "market": "tpex",
-        "industry": "半導體業",
-        "close_price": 99.9,
-        "margin_balance_lots": 1411.0,
-        "est_cost": 141.66,
-        "financing_ratio": 0.6,
-        "ratio_pct": 117.53,
-        "note": "11     C"
-      },
-      {
-        "stock_id": "6785",
-        "stock_name": "昱展新藥",
-        "market": "tpex",
-        "industry": "生技醫療業",
-        "close_price": 86.2,
-        "margin_balance_lots": 781.0,
-        "est_cost": 119.63,
-        "financing_ratio": 0.6,
-        "ratio_pct": 120.09,
-        "note": "X"
-      },
-      {
-        "stock_id": "6725",
-        "stock_name": "矽科宏晟",
-        "market": "tpex",
-        "industry": "其他電子類",
-        "close_price": 185.5,
-        "margin_balance_lots": 382.0,
-        "est_cost": 254.48,
-        "financing_ratio": 0.6,
-        "ratio_pct": 121.49,
-        "note": "X"
-      },
-      {
-        "stock_id": "2233",
-        "stock_name": "宇隆",
-        "market": "twse",
-        "industry": "汽車工業",
-        "close_price": 149.5,
-        "margin_balance_lots": 2659.0,
-        "est_cost": 204.55,
-        "financing_ratio": 0.6,
-        "ratio_pct": 121.81,
-        "note": " "
-      },
-      {
-        "stock_id": "3430",
-        "stock_name": "奇鈦科",
-        "market": "tpex",
-        "industry": "化學工業",
-        "close_price": 90.7,
-        "margin_balance_lots": 1603.0,
-        "est_cost": 118.69,
-        "financing_ratio": 0.6,
-        "ratio_pct": 127.37,
-        "note": "X"
-      },
-      {
-        "stock_id": "5222",
-        "stock_name": "全訊",
-        "market": "twse",
-        "industry": "半導體業",
-        "close_price": 92.7,
-        "margin_balance_lots": 1999.0,
-        "est_cost": 120.54,
-        "financing_ratio": 0.6,
-        "ratio_pct": 128.17,
-        "note": " "
-      },
-      {
-        "stock_id": "2231",
-        "stock_name": "為升",
-        "market": "twse",
-        "industry": "汽車工業",
-        "close_price": 88.0,
-        "margin_balance_lots": 2623.0,
-        "est_cost": 113.97,
-        "financing_ratio": 0.6,
-        "ratio_pct": 128.69,
-        "note": " "
-      },
-      {
-        "stock_id": "4764",
-        "stock_name": "雙鍵",
-        "market": "twse",
-        "industry": "化學生技醫療",
-        "close_price": 166.5,
-        "margin_balance_lots": 4798.0,
-        "est_cost": 215.38,
-        "financing_ratio": 0.6,
-        "ratio_pct": 128.84,
-        "note": " "
-      }
-    ]
-  },
+  "previous_complete": null,
   "stocks": [
     {
       "stock_id": "00662",
@@ -342,6 +25,18 @@
       "est_cost": 80.25,
       "financing_ratio": 0.9,
       "ratio_pct": 32.79,
+      "note": " "
+    },
+    {
+      "stock_id": "0053",
+      "stock_name": "元大科技市值",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 24.42,
+      "margin_balance_lots": 590.0,
+      "est_cost": 71.21,
+      "financing_ratio": 0.9,
+      "ratio_pct": 38.11,
       "note": " "
     },
     {
@@ -367,6 +62,30 @@
       "financing_ratio": 0.6,
       "ratio_pct": 63.83,
       "note": ""
+    },
+    {
+      "stock_id": "3230",
+      "stock_name": "錦明",
+      "market": "tpex",
+      "industry": "光電業",
+      "close_price": 16.0,
+      "margin_balance_lots": 1252.0,
+      "est_cost": 38.37,
+      "financing_ratio": 0.6,
+      "ratio_pct": 69.5,
+      "note": "OX"
+    },
+    {
+      "stock_id": "2726",
+      "stock_name": "雅茗-KY",
+      "market": "tpex",
+      "industry": "觀光餐旅",
+      "close_price": 3.99,
+      "margin_balance_lots": 128.0,
+      "est_cost": 8.09,
+      "financing_ratio": 0.6,
+      "ratio_pct": 82.2,
+      "note": "OX"
     },
     {
       "stock_id": "5439",
@@ -427,6 +146,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 86.56,
       "note": "X "
+    },
+    {
+      "stock_id": "2434",
+      "stock_name": "統懋",
+      "market": "twse",
+      "industry": "半導體業",
+      "close_price": 31.05,
+      "margin_balance_lots": 550.0,
+      "est_cost": 59.23,
+      "financing_ratio": 0.6,
+      "ratio_pct": 87.37,
+      "note": " "
     },
     {
       "stock_id": "6217",
@@ -501,6 +232,30 @@
       "note": "OX"
     },
     {
+      "stock_id": "00904",
+      "stock_name": "台新臺灣半導體30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 30.75,
+      "margin_balance_lots": 600.0,
+      "est_cost": 37.08,
+      "financing_ratio": 0.9,
+      "ratio_pct": 92.15,
+      "note": " "
+    },
+    {
+      "stock_id": "00952",
+      "stock_name": "凱基台灣AI50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.95,
+      "margin_balance_lots": 1969.0,
+      "est_cost": 16.78,
+      "financing_ratio": 0.9,
+      "ratio_pct": 92.35,
+      "note": " "
+    },
+    {
       "stock_id": "6291",
       "stock_name": "沛亨",
       "market": "tpex",
@@ -511,6 +266,30 @@
       "financing_ratio": 0.6,
       "ratio_pct": 93.11,
       "note": ""
+    },
+    {
+      "stock_id": "6141",
+      "stock_name": "柏承",
+      "market": "twse",
+      "industry": "電子工業",
+      "close_price": 28.6,
+      "margin_balance_lots": 17.0,
+      "est_cost": 51.0,
+      "financing_ratio": 0.6,
+      "ratio_pct": 93.46,
+      "note": "OX "
+    },
+    {
+      "stock_id": "00896",
+      "stock_name": "中信綠能及電動車",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 21.31,
+      "margin_balance_lots": 1221.0,
+      "est_cost": 25.33,
+      "financing_ratio": 0.9,
+      "ratio_pct": 93.49,
+      "note": " "
     },
     {
       "stock_id": "3339",
@@ -525,6 +304,18 @@
       "note": "OX"
     },
     {
+      "stock_id": "00912",
+      "stock_name": "中信臺灣智慧50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 25.72,
+      "margin_balance_lots": 206.0,
+      "est_cost": 30.29,
+      "financing_ratio": 0.9,
+      "ratio_pct": 94.33,
+      "note": " "
+    },
+    {
       "stock_id": "4542",
       "stock_name": "科嶠",
       "market": "tpex",
@@ -535,6 +326,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 94.93,
       "note": "11   A"
+    },
+    {
+      "stock_id": "00923",
+      "stock_name": "群益台ESG低碳50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 31.99,
+      "margin_balance_lots": 571.0,
+      "est_cost": 37.39,
+      "financing_ratio": 0.9,
+      "ratio_pct": 95.07,
+      "note": " "
     },
     {
       "stock_id": "00927",
@@ -583,6 +386,30 @@
       "financing_ratio": 0.6,
       "ratio_pct": 95.54,
       "note": ""
+    },
+    {
+      "stock_id": "3040",
+      "stock_name": "遠見",
+      "market": "twse",
+      "industry": "其他",
+      "close_price": 15.5,
+      "margin_balance_lots": 1079.0,
+      "est_cost": 27.0,
+      "financing_ratio": 0.6,
+      "ratio_pct": 95.68,
+      "note": " "
+    },
+    {
+      "stock_id": "00905",
+      "stock_name": "FT臺灣Smart",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 20.4,
+      "margin_balance_lots": 221.0,
+      "est_cost": 23.66,
+      "financing_ratio": 0.9,
+      "ratio_pct": 95.81,
+      "note": " "
     },
     {
       "stock_id": "3362",
@@ -669,6 +496,18 @@
       "note": " "
     },
     {
+      "stock_id": "00962",
+      "stock_name": "台新AI優息動能",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 12.33,
+      "margin_balance_lots": 1319.0,
+      "est_cost": 14.03,
+      "financing_ratio": 0.9,
+      "ratio_pct": 97.68,
+      "note": " "
+    },
+    {
       "stock_id": "00922",
       "stock_name": "國泰台灣領袖50",
       "market": "twse",
@@ -681,6 +520,18 @@
       "note": " "
     },
     {
+      "stock_id": "00954",
+      "stock_name": "中信日本半導體",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.64,
+      "margin_balance_lots": 1689.0,
+      "est_cost": 15.45,
+      "financing_ratio": 0.9,
+      "ratio_pct": 98.08,
+      "note": " "
+    },
+    {
       "stock_id": "00881",
       "stock_name": "國泰台灣科技龍頭",
       "market": "twse",
@@ -690,6 +541,18 @@
       "est_cost": 42.12,
       "financing_ratio": 0.9,
       "ratio_pct": 98.11,
+      "note": " "
+    },
+    {
+      "stock_id": "00902",
+      "stock_name": "中信電池及儲能",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 10.59,
+      "margin_balance_lots": 757.0,
+      "est_cost": 11.95,
+      "financing_ratio": 0.9,
+      "ratio_pct": 98.49,
       "note": " "
     },
     {
@@ -729,6 +592,42 @@
       "note": "11   A"
     },
     {
+      "stock_id": "00921",
+      "stock_name": "兆豐龍頭等權重",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 19.8,
+      "margin_balance_lots": 34.0,
+      "est_cost": 22.1,
+      "financing_ratio": 0.9,
+      "ratio_pct": 99.56,
+      "note": " "
+    },
+    {
+      "stock_id": "0055",
+      "stock_name": "元大MSCI金融",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 37.96,
+      "margin_balance_lots": 462.0,
+      "est_cost": 42.34,
+      "financing_ratio": 0.9,
+      "ratio_pct": 99.61,
+      "note": " "
+    },
+    {
+      "stock_id": "0051",
+      "stock_name": "元大中型100",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 113.65,
+      "margin_balance_lots": 11.0,
+      "est_cost": 126.77,
+      "financing_ratio": 0.9,
+      "ratio_pct": 99.61,
+      "note": " "
+    },
+    {
       "stock_id": "3548",
       "stock_name": "兆利",
       "market": "tpex",
@@ -753,6 +652,18 @@
       "note": " "
     },
     {
+      "stock_id": "00783",
+      "stock_name": "富邦中証500",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 24.15,
+      "margin_balance_lots": 312.0,
+      "est_cost": 26.83,
+      "financing_ratio": 0.9,
+      "ratio_pct": 100.0,
+      "note": " "
+    },
+    {
       "stock_id": "7751",
       "stock_name": "竑騰",
       "market": "tpex",
@@ -765,6 +676,18 @@
       "note": "11   A"
     },
     {
+      "stock_id": "00913",
+      "stock_name": "兆豐台灣晶圓製造",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 35.7,
+      "margin_balance_lots": 537.0,
+      "est_cost": 39.59,
+      "financing_ratio": 0.9,
+      "ratio_pct": 100.19,
+      "note": " "
+    },
+    {
       "stock_id": "00892",
       "stock_name": "富邦台灣半導體",
       "market": "twse",
@@ -772,6 +695,18 @@
       "close_price": 28.02,
       "margin_balance_lots": 2595.0,
       "est_cost": 31.04,
+      "financing_ratio": 0.9,
+      "ratio_pct": 100.29,
+      "note": " "
+    },
+    {
+      "stock_id": "00949",
+      "stock_name": "復華日本龍頭",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 19.55,
+      "margin_balance_lots": 264.0,
+      "est_cost": 21.66,
       "financing_ratio": 0.9,
       "ratio_pct": 100.29,
       "note": " "
@@ -789,6 +724,18 @@
       "note": " "
     },
     {
+      "stock_id": "00901",
+      "stock_name": "永豐智能車供應鏈",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 28.25,
+      "margin_balance_lots": 507.0,
+      "est_cost": 31.15,
+      "financing_ratio": 0.9,
+      "ratio_pct": 100.76,
+      "note": " "
+    },
+    {
       "stock_id": "5284",
       "stock_name": "jpp-KY",
       "market": "twse",
@@ -798,6 +745,18 @@
       "est_cost": 248.74,
       "financing_ratio": 0.6,
       "ratio_pct": 100.84,
+      "note": " "
+    },
+    {
+      "stock_id": "00941",
+      "stock_name": "中信上游半導體",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 21.77,
+      "margin_balance_lots": 97.0,
+      "est_cost": 23.92,
+      "financing_ratio": 0.9,
+      "ratio_pct": 101.12,
       "note": " "
     },
     {
@@ -849,6 +808,18 @@
       "note": " "
     },
     {
+      "stock_id": "009802",
+      "stock_name": "富邦旗艦50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.77,
+      "margin_balance_lots": 893.0,
+      "est_cost": 17.23,
+      "financing_ratio": 0.9,
+      "ratio_pct": 101.68,
+      "note": " "
+    },
+    {
       "stock_id": "4971",
       "stock_name": "IET-KY",
       "market": "tpex",
@@ -859,6 +830,42 @@
       "financing_ratio": 0.6,
       "ratio_pct": 101.81,
       "note": "11   A"
+    },
+    {
+      "stock_id": "009803",
+      "stock_name": "玉山市值動能50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 16.76,
+      "margin_balance_lots": 1029.0,
+      "est_cost": 18.24,
+      "financing_ratio": 0.9,
+      "ratio_pct": 102.12,
+      "note": " "
+    },
+    {
+      "stock_id": "00894",
+      "stock_name": "中信小資高價30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 34.03,
+      "margin_balance_lots": 518.0,
+      "est_cost": 37.02,
+      "financing_ratio": 0.9,
+      "ratio_pct": 102.13,
+      "note": " "
+    },
+    {
+      "stock_id": "00911",
+      "stock_name": "兆豐洲際半導體",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 44.6,
+      "margin_balance_lots": 99.0,
+      "est_cost": 48.42,
+      "financing_ratio": 0.9,
+      "ratio_pct": 102.35,
+      "note": " "
     },
     {
       "stock_id": "5864",
@@ -885,6 +892,30 @@
       "note": " "
     },
     {
+      "stock_id": "00915",
+      "stock_name": "凱基優選高股息30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 27.9,
+      "margin_balance_lots": 136.0,
+      "est_cost": 30.16,
+      "financing_ratio": 0.9,
+      "ratio_pct": 102.8,
+      "note": " "
+    },
+    {
+      "stock_id": "00939",
+      "stock_name": "統一台灣高息動能",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 20.44,
+      "margin_balance_lots": 749.0,
+      "est_cost": 22.07,
+      "financing_ratio": 0.9,
+      "ratio_pct": 102.92,
+      "note": "X "
+    },
+    {
       "stock_id": "00876",
       "stock_name": "元大全球5G",
       "market": "twse",
@@ -909,6 +940,18 @@
       "note": " "
     },
     {
+      "stock_id": "00643",
+      "stock_name": "群益深証中小",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 14.87,
+      "margin_balance_lots": 677.0,
+      "est_cost": 15.99,
+      "financing_ratio": 0.9,
+      "ratio_pct": 103.33,
+      "note": " "
+    },
+    {
       "stock_id": "4939",
       "stock_name": "亞電",
       "market": "tpex",
@@ -919,6 +962,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 103.34,
       "note": "11     C"
+    },
+    {
+      "stock_id": "006207",
+      "stock_name": "復華滬深",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 28.88,
+      "margin_balance_lots": 2.0,
+      "est_cost": 31.05,
+      "financing_ratio": 0.9,
+      "ratio_pct": 103.35,
+      "note": " "
     },
     {
       "stock_id": "00692",
@@ -945,6 +1000,18 @@
       "note": " "
     },
     {
+      "stock_id": "00951",
+      "stock_name": "台新日本半導體",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 10.83,
+      "margin_balance_lots": 2349.0,
+      "est_cost": 11.61,
+      "financing_ratio": 0.9,
+      "ratio_pct": 103.64,
+      "note": " "
+    },
+    {
       "stock_id": "00712",
       "stock_name": "復華富時不動產",
       "market": "twse",
@@ -954,6 +1021,18 @@
       "est_cost": 7.12,
       "financing_ratio": 0.9,
       "ratio_pct": 103.71,
+      "note": " "
+    },
+    {
+      "stock_id": "00903",
+      "stock_name": "富邦元宇宙",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 18.01,
+      "margin_balance_lots": 32.0,
+      "est_cost": 19.27,
+      "financing_ratio": 0.9,
+      "ratio_pct": 103.86,
       "note": " "
     },
     {
@@ -967,6 +1046,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 104.13,
       "note": " "
+    },
+    {
+      "stock_id": "1721",
+      "stock_name": "國慶科技",
+      "market": "twse",
+      "industry": "化學生技醫療",
+      "close_price": 14.0,
+      "margin_balance_lots": 8.0,
+      "est_cost": 22.4,
+      "financing_ratio": 0.6,
+      "ratio_pct": 104.17,
+      "note": "OX "
     },
     {
       "stock_id": "8039",
@@ -1017,6 +1108,18 @@
       "note": " "
     },
     {
+      "stock_id": "8499",
+      "stock_name": "鼎炫-KY",
+      "market": "twse",
+      "industry": "電子工業",
+      "close_price": 149.0,
+      "margin_balance_lots": 548.0,
+      "est_cost": 237.21,
+      "financing_ratio": 0.6,
+      "ratio_pct": 104.69,
+      "note": " "
+    },
+    {
       "stock_id": "6830",
       "stock_name": "汎銓",
       "market": "twse",
@@ -1041,6 +1144,30 @@
       "note": "11     C"
     },
     {
+      "stock_id": "00885",
+      "stock_name": "富邦越南",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 16.44,
+      "margin_balance_lots": 662.0,
+      "est_cost": 17.42,
+      "financing_ratio": 0.9,
+      "ratio_pct": 104.87,
+      "note": " "
+    },
+    {
+      "stock_id": "00930",
+      "stock_name": "永豐ESG低碳高息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 21.39,
+      "margin_balance_lots": 454.0,
+      "est_cost": 22.64,
+      "financing_ratio": 0.9,
+      "ratio_pct": 104.97,
+      "note": " "
+    },
+    {
       "stock_id": "009816",
       "stock_name": "凱基台灣TOP50",
       "market": "twse",
@@ -1053,6 +1180,18 @@
       "note": " "
     },
     {
+      "stock_id": "3296",
+      "stock_name": "勝德",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "close_price": 15.05,
+      "margin_balance_lots": 1574.0,
+      "est_cost": 23.87,
+      "financing_ratio": 0.6,
+      "ratio_pct": 105.08,
+      "note": " "
+    },
+    {
       "stock_id": "00850",
       "stock_name": "元大臺灣ESG永續",
       "market": "twse",
@@ -1062,6 +1201,30 @@
       "est_cost": 77.84,
       "financing_ratio": 0.9,
       "ratio_pct": 105.13,
+      "note": " "
+    },
+    {
+      "stock_id": "00636",
+      "stock_name": "國泰中國A50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 24.85,
+      "margin_balance_lots": 191.0,
+      "est_cost": 26.22,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.32,
+      "note": " "
+    },
+    {
+      "stock_id": "00964",
+      "stock_name": "中信亞太高股息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.29,
+      "margin_balance_lots": 312.0,
+      "est_cost": 14.02,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.32,
       "note": " "
     },
     {
@@ -1101,6 +1264,42 @@
       "note": " "
     },
     {
+      "stock_id": "00938",
+      "stock_name": "凱基優選30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 23.02,
+      "margin_balance_lots": 19.0,
+      "est_cost": 24.21,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.65,
+      "note": " "
+    },
+    {
+      "stock_id": "00907",
+      "stock_name": "永豐優息存股",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.87,
+      "margin_balance_lots": 687.0,
+      "est_cost": 16.69,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.67,
+      "note": " "
+    },
+    {
+      "stock_id": "00701",
+      "stock_name": "國泰股利精選30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 37.29,
+      "margin_balance_lots": 31.0,
+      "est_cost": 39.21,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.68,
+      "note": " "
+    },
+    {
       "stock_id": "4991",
       "stock_name": "環宇-KY",
       "market": "tpex",
@@ -1111,6 +1310,54 @@
       "financing_ratio": 0.6,
       "ratio_pct": 105.84,
       "note": "11   A"
+    },
+    {
+      "stock_id": "00936",
+      "stock_name": "台新永續高息中小",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 19.22,
+      "margin_balance_lots": 109.0,
+      "est_cost": 20.17,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.88,
+      "note": " "
+    },
+    {
+      "stock_id": "009808",
+      "stock_name": "華南永昌優選50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 25.31,
+      "margin_balance_lots": 7.0,
+      "est_cost": 26.55,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.9,
+      "note": " "
+    },
+    {
+      "stock_id": "009818",
+      "stock_name": "華南永昌NASDAQxT",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 18.85,
+      "margin_balance_lots": 12.0,
+      "est_cost": 19.78,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.91,
+      "note": " "
+    },
+    {
+      "stock_id": "00900",
+      "stock_name": "富邦特選高股息30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 16.67,
+      "margin_balance_lots": 246.0,
+      "est_cost": 17.49,
+      "financing_ratio": 0.9,
+      "ratio_pct": 105.93,
+      "note": " "
     },
     {
       "stock_id": "00929",
@@ -1137,6 +1384,18 @@
       "note": " "
     },
     {
+      "stock_id": "00728",
+      "stock_name": "第一金工業30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 48.65,
+      "margin_balance_lots": 246.0,
+      "est_cost": 50.88,
+      "financing_ratio": 0.9,
+      "ratio_pct": 106.25,
+      "note": " "
+    },
+    {
       "stock_id": "0052",
       "stock_name": "富邦科技",
       "market": "twse",
@@ -1146,6 +1405,18 @@
       "est_cost": 54.5,
       "financing_ratio": 0.9,
       "ratio_pct": 106.43,
+      "note": " "
+    },
+    {
+      "stock_id": "009804",
+      "stock_name": "聯邦台精彩50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 18.29,
+      "margin_balance_lots": 216.0,
+      "est_cost": 19.09,
+      "financing_ratio": 0.9,
+      "ratio_pct": 106.48,
       "note": " "
     },
     {
@@ -1159,6 +1430,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 106.49,
       "note": "11     C"
+    },
+    {
+      "stock_id": "00971",
+      "stock_name": "野村美國研發龍頭",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 16.42,
+      "margin_balance_lots": 10.0,
+      "est_cost": 17.13,
+      "financing_ratio": 0.9,
+      "ratio_pct": 106.49,
+      "note": " "
     },
     {
       "stock_id": "6727",
@@ -1197,6 +1480,18 @@
       "note": ""
     },
     {
+      "stock_id": "3354",
+      "stock_name": "律勝",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "close_price": 21.55,
+      "margin_balance_lots": 847.0,
+      "est_cost": 33.67,
+      "financing_ratio": 0.6,
+      "ratio_pct": 106.66,
+      "note": "11   A"
+    },
+    {
       "stock_id": "6706",
       "stock_name": "惠特",
       "market": "twse",
@@ -1206,6 +1501,18 @@
       "est_cost": 131.69,
       "financing_ratio": 0.6,
       "ratio_pct": 106.82,
+      "note": " "
+    },
+    {
+      "stock_id": "0061",
+      "stock_name": "元大寶滬深",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 21.82,
+      "margin_balance_lots": 83.0,
+      "est_cost": 22.66,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.01,
       "note": " "
     },
     {
@@ -1221,6 +1528,18 @@
       "note": ""
     },
     {
+      "stock_id": "00944",
+      "stock_name": "野村趨勢動能高息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 18.35,
+      "margin_balance_lots": 10.0,
+      "est_cost": 19.04,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.09,
+      "note": " "
+    },
+    {
       "stock_id": "8021",
       "stock_name": "尖點",
       "market": "twse",
@@ -1230,6 +1549,30 @@
       "est_cost": 306.44,
       "financing_ratio": 0.6,
       "ratio_pct": 107.14,
+      "note": " "
+    },
+    {
+      "stock_id": "00895",
+      "stock_name": "富邦未來車",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 43.93,
+      "margin_balance_lots": 94.0,
+      "est_cost": 45.53,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.21,
+      "note": " "
+    },
+    {
+      "stock_id": "00771",
+      "stock_name": "元大US高息特別股",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 14.46,
+      "margin_balance_lots": 3.0,
+      "est_cost": 14.99,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.21,
       "note": " "
     },
     {
@@ -1255,6 +1598,66 @@
       "financing_ratio": 0.6,
       "ratio_pct": 107.3,
       "note": ""
+    },
+    {
+      "stock_id": "009810",
+      "stock_name": "玉山全球藍籌100",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 20.54,
+      "margin_balance_lots": 1.0,
+      "est_cost": 21.26,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.33,
+      "note": " "
+    },
+    {
+      "stock_id": "00770",
+      "stock_name": "國泰北美科技",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 59.85,
+      "margin_balance_lots": 92.0,
+      "est_cost": 61.95,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.34,
+      "note": " "
+    },
+    {
+      "stock_id": "00961",
+      "stock_name": "FT臺灣永續高息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 12.26,
+      "margin_balance_lots": 1324.0,
+      "est_cost": 12.68,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.41,
+      "note": " "
+    },
+    {
+      "stock_id": "00940",
+      "stock_name": "元大台灣價值高息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 11.4,
+      "margin_balance_lots": 2138.0,
+      "est_cost": 11.78,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.55,
+      "note": " "
+    },
+    {
+      "stock_id": "00713",
+      "stock_name": "元大台灣高息低波",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 57.8,
+      "margin_balance_lots": 272.0,
+      "est_cost": 59.68,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.62,
+      "note": " "
     },
     {
       "stock_id": "009805",
@@ -1293,6 +1696,18 @@
       "note": " "
     },
     {
+      "stock_id": "00897",
+      "stock_name": "富邦基因免疫生技",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.57,
+      "margin_balance_lots": 111.0,
+      "est_cost": 13.99,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.78,
+      "note": " "
+    },
+    {
       "stock_id": "3707",
       "stock_name": "漢磊",
       "market": "tpex",
@@ -1303,6 +1718,42 @@
       "financing_ratio": 0.6,
       "ratio_pct": 107.81,
       "note": ""
+    },
+    {
+      "stock_id": "6542",
+      "stock_name": "隆中",
+      "market": "tpex",
+      "industry": "文化創意業",
+      "close_price": 23.6,
+      "margin_balance_lots": 200.0,
+      "est_cost": 36.47,
+      "financing_ratio": 0.6,
+      "ratio_pct": 107.84,
+      "note": "11    BC"
+    },
+    {
+      "stock_id": "00932",
+      "stock_name": "兆豐永續高息等權",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.46,
+      "margin_balance_lots": 3.0,
+      "est_cost": 15.91,
+      "financing_ratio": 0.9,
+      "ratio_pct": 107.94,
+      "note": " "
+    },
+    {
+      "stock_id": "00943",
+      "stock_name": "兆豐電子高息等權",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 19.07,
+      "margin_balance_lots": 336.0,
+      "est_cost": 19.61,
+      "financing_ratio": 0.9,
+      "ratio_pct": 108.07,
+      "note": " "
     },
     {
       "stock_id": "6449",
@@ -1317,6 +1768,42 @@
       "note": " "
     },
     {
+      "stock_id": "00898",
+      "stock_name": "國泰基因免疫革命",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 10.84,
+      "margin_balance_lots": 107.0,
+      "est_cost": 11.14,
+      "financing_ratio": 0.9,
+      "ratio_pct": 108.15,
+      "note": " "
+    },
+    {
+      "stock_id": "00639",
+      "stock_name": "富邦深100",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 12.58,
+      "margin_balance_lots": 1639.0,
+      "est_cost": 12.92,
+      "financing_ratio": 0.9,
+      "ratio_pct": 108.19,
+      "note": " "
+    },
+    {
+      "stock_id": "009813",
+      "stock_name": "貝萊德標普卓越50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 11.11,
+      "margin_balance_lots": 55.0,
+      "est_cost": 11.4,
+      "financing_ratio": 0.9,
+      "ratio_pct": 108.33,
+      "note": " "
+    },
+    {
       "stock_id": "6209",
       "stock_name": "今國光",
       "market": "twse",
@@ -1326,6 +1813,18 @@
       "est_cost": 72.81,
       "financing_ratio": 0.6,
       "ratio_pct": 108.39,
+      "note": " "
+    },
+    {
+      "stock_id": "00926",
+      "stock_name": "凱基全球菁英55",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 25.25,
+      "margin_balance_lots": 25.0,
+      "est_cost": 25.88,
+      "financing_ratio": 0.9,
+      "ratio_pct": 108.41,
       "note": " "
     },
     {
@@ -1413,6 +1912,54 @@
       "note": " "
     },
     {
+      "stock_id": "00752",
+      "stock_name": "中信中國50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 21.23,
+      "margin_balance_lots": 308.0,
+      "est_cost": 21.66,
+      "financing_ratio": 0.9,
+      "ratio_pct": 108.92,
+      "note": " "
+    },
+    {
+      "stock_id": "8087",
+      "stock_name": "麗升能源",
+      "market": "tpex",
+      "industry": "綠能環保類",
+      "close_price": 14.5,
+      "margin_balance_lots": 376.0,
+      "est_cost": 22.19,
+      "financing_ratio": 0.6,
+      "ratio_pct": 108.93,
+      "note": "11     C"
+    },
+    {
+      "stock_id": "8927",
+      "stock_name": "北基",
+      "market": "tpex",
+      "industry": "油電燃氣業",
+      "close_price": 11.45,
+      "margin_balance_lots": 1857.0,
+      "est_cost": 17.51,
+      "financing_ratio": 0.6,
+      "ratio_pct": 108.99,
+      "note": ""
+    },
+    {
+      "stock_id": "006205",
+      "stock_name": "富邦上証",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 38.7,
+      "margin_balance_lots": 112.0,
+      "est_cost": 39.43,
+      "financing_ratio": 0.9,
+      "ratio_pct": 109.04,
+      "note": " "
+    },
+    {
       "stock_id": "3092",
       "stock_name": "鴻碩",
       "market": "twse",
@@ -1437,6 +1984,18 @@
       "note": "11   A"
     },
     {
+      "stock_id": "00652",
+      "stock_name": "富邦印度",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 36.81,
+      "margin_balance_lots": 7.0,
+      "est_cost": 37.38,
+      "financing_ratio": 0.9,
+      "ratio_pct": 109.43,
+      "note": " "
+    },
+    {
       "stock_id": "3583",
       "stock_name": "辛耘",
       "market": "twse",
@@ -1446,6 +2005,30 @@
       "est_cost": 522.1,
       "financing_ratio": 0.6,
       "ratio_pct": 109.49,
+      "note": " "
+    },
+    {
+      "stock_id": "3021",
+      "stock_name": "鴻名",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "close_price": 17.0,
+      "margin_balance_lots": 694.0,
+      "est_cost": 25.86,
+      "financing_ratio": 0.6,
+      "ratio_pct": 109.55,
+      "note": " "
+    },
+    {
+      "stock_id": "00731",
+      "stock_name": "復華富時高息低波",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 84.0,
+      "margin_balance_lots": 4.0,
+      "est_cost": 85.17,
+      "financing_ratio": 0.9,
+      "ratio_pct": 109.59,
       "note": " "
     },
     {
@@ -1485,6 +2068,18 @@
       "note": " "
     },
     {
+      "stock_id": "00717",
+      "stock_name": "富邦美國特別股",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.81,
+      "margin_balance_lots": 3.0,
+      "est_cost": 13.98,
+      "financing_ratio": 0.9,
+      "ratio_pct": 109.73,
+      "note": " "
+    },
+    {
       "stock_id": "009829",
       "stock_name": "大華韓國KOSPI50",
       "market": "twse",
@@ -1494,6 +2089,18 @@
       "est_cost": 8.53,
       "financing_ratio": 0.9,
       "ratio_pct": 109.76,
+      "note": " "
+    },
+    {
+      "stock_id": "00645",
+      "stock_name": "富邦日本",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 55.7,
+      "margin_balance_lots": 20.0,
+      "est_cost": 56.33,
+      "financing_ratio": 0.9,
+      "ratio_pct": 109.86,
       "note": " "
     },
     {
@@ -1533,6 +2140,30 @@
       "note": " "
     },
     {
+      "stock_id": "00963",
+      "stock_name": "中信全球高股息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 12.15,
+      "margin_balance_lots": 63.0,
+      "est_cost": 12.28,
+      "financing_ratio": 0.9,
+      "ratio_pct": 109.94,
+      "note": " "
+    },
+    {
+      "stock_id": "009817",
+      "stock_name": "國泰日本不動產",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 8.74,
+      "margin_balance_lots": 47.0,
+      "est_cost": 8.83,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.0,
+      "note": " "
+    },
+    {
       "stock_id": "6224",
       "stock_name": "聚鼎",
       "market": "twse",
@@ -1557,6 +2188,18 @@
       "note": " "
     },
     {
+      "stock_id": "009812",
+      "stock_name": "野村日本東證",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 12.64,
+      "margin_balance_lots": 35.0,
+      "est_cost": 12.72,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.4,
+      "note": " "
+    },
+    {
       "stock_id": "6640",
       "stock_name": "均華",
       "market": "tpex",
@@ -1567,6 +2210,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 110.42,
       "note": ""
+    },
+    {
+      "stock_id": "009809",
+      "stock_name": "富邦淨零ESG50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.2,
+      "margin_balance_lots": 4.0,
+      "est_cost": 15.29,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.47,
+      "note": " "
     },
     {
       "stock_id": "8042",
@@ -1581,6 +2236,66 @@
       "note": "11     C"
     },
     {
+      "stock_id": "006206",
+      "stock_name": "元大上證50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 37.2,
+      "margin_balance_lots": 8.0,
+      "est_cost": 37.33,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.72,
+      "note": " "
+    },
+    {
+      "stock_id": "00668",
+      "stock_name": "國泰美國道瓊",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 60.75,
+      "margin_balance_lots": 4.0,
+      "est_cost": 60.94,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.77,
+      "note": " "
+    },
+    {
+      "stock_id": "00893",
+      "stock_name": "國泰智能電動車",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 39.42,
+      "margin_balance_lots": 170.0,
+      "est_cost": 39.53,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.79,
+      "note": " "
+    },
+    {
+      "stock_id": "00924",
+      "stock_name": "復華S&P500成長",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 31.94,
+      "margin_balance_lots": 62.0,
+      "est_cost": 32.02,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.82,
+      "note": " "
+    },
+    {
+      "stock_id": "009832",
+      "stock_name": "兆豐美國黃金",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 9.52,
+      "margin_balance_lots": 1791.0,
+      "est_cost": 9.54,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.83,
+      "note": " "
+    },
+    {
       "stock_id": "3455",
       "stock_name": "由田",
       "market": "tpex",
@@ -1591,6 +2306,102 @@
       "financing_ratio": 0.6,
       "ratio_pct": 110.91,
       "note": ""
+    },
+    {
+      "stock_id": "009835",
+      "stock_name": "貝萊德世界礦業",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.13,
+      "margin_balance_lots": 4.0,
+      "est_cost": 15.16,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.92,
+      "note": " "
+    },
+    {
+      "stock_id": "3073",
+      "stock_name": "天方能源",
+      "market": "tpex",
+      "industry": "綠能環保類",
+      "close_price": 14.0,
+      "margin_balance_lots": 483.0,
+      "est_cost": 21.03,
+      "financing_ratio": 0.6,
+      "ratio_pct": 110.94,
+      "note": ""
+    },
+    {
+      "stock_id": "00737",
+      "stock_name": "國泰AI機器人",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 39.11,
+      "margin_balance_lots": 108.0,
+      "est_cost": 39.15,
+      "financing_ratio": 0.9,
+      "ratio_pct": 110.98,
+      "note": " "
+    },
+    {
+      "stock_id": "00917",
+      "stock_name": "中信特選金融",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 22.88,
+      "margin_balance_lots": 203.0,
+      "est_cost": 22.9,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.01,
+      "note": " "
+    },
+    {
+      "stock_id": "00736",
+      "stock_name": "國泰新興市場",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 29.07,
+      "margin_balance_lots": 1.0,
+      "est_cost": 29.07,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.11,
+      "note": " "
+    },
+    {
+      "stock_id": "009836",
+      "stock_name": "華南永昌娛樂科技",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 10.0,
+      "margin_balance_lots": 104.0,
+      "est_cost": 10.0,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.15,
+      "note": " "
+    },
+    {
+      "stock_id": "009824",
+      "stock_name": "群益美國科技巨頭",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 9.46,
+      "margin_balance_lots": 778.0,
+      "est_cost": 9.45,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.19,
+      "note": " "
+    },
+    {
+      "stock_id": "009800",
+      "stock_name": "中信NASDAQ",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 12.82,
+      "margin_balance_lots": 1351.0,
+      "est_cost": 12.81,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.22,
+      "note": " "
     },
     {
       "stock_id": "5291",
@@ -1641,6 +2452,30 @@
       "note": ""
     },
     {
+      "stock_id": "00956",
+      "stock_name": "中信日經高股息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.45,
+      "margin_balance_lots": 451.0,
+      "est_cost": 13.4,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.5,
+      "note": " "
+    },
+    {
+      "stock_id": "4127",
+      "stock_name": "天良",
+      "market": "tpex",
+      "industry": "生技醫療業",
+      "close_price": 31.25,
+      "margin_balance_lots": 861.0,
+      "est_cost": 46.71,
+      "financing_ratio": 0.6,
+      "ratio_pct": 111.51,
+      "note": ""
+    },
+    {
       "stock_id": "6840",
       "stock_name": "東研信超",
       "market": "tpex",
@@ -1677,6 +2512,18 @@
       "note": " "
     },
     {
+      "stock_id": "00700",
+      "stock_name": "富邦恒生國企",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 16.79,
+      "margin_balance_lots": 31.0,
+      "est_cost": 16.7,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.73,
+      "note": " "
+    },
+    {
       "stock_id": "6873",
       "stock_name": "泓德能源",
       "market": "twse",
@@ -1686,6 +2533,18 @@
       "est_cost": 54.11,
       "financing_ratio": 0.6,
       "ratio_pct": 111.8,
+      "note": " "
+    },
+    {
+      "stock_id": "009820",
+      "stock_name": "元大納斯達克精選",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 9.66,
+      "margin_balance_lots": 2797.0,
+      "est_cost": 9.6,
+      "financing_ratio": 0.9,
+      "ratio_pct": 111.83,
       "note": " "
     },
     {
@@ -1701,6 +2560,18 @@
       "note": ""
     },
     {
+      "stock_id": "3272",
+      "stock_name": "東碩",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "close_price": 8.8,
+      "margin_balance_lots": 972.0,
+      "est_cost": 13.1,
+      "financing_ratio": 0.6,
+      "ratio_pct": 111.98,
+      "note": ""
+    },
+    {
       "stock_id": "6949",
       "stock_name": "沛爾*-創",
       "market": "twse",
@@ -1711,6 +2582,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 112.02,
       "note": "OX "
+    },
+    {
+      "stock_id": "00946",
+      "stock_name": "群益科技高息成長",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.38,
+      "margin_balance_lots": 54.0,
+      "est_cost": 13.27,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.03,
+      "note": " "
     },
     {
       "stock_id": "8358",
@@ -1725,6 +2608,42 @@
       "note": "11   A"
     },
     {
+      "stock_id": "00899",
+      "stock_name": "FT潔淨能源",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 21.46,
+      "margin_balance_lots": 9.0,
+      "est_cost": 21.26,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.15,
+      "note": " "
+    },
+    {
+      "stock_id": "3095",
+      "stock_name": "及成",
+      "market": "tpex",
+      "industry": "通信網路業",
+      "close_price": 22.4,
+      "margin_balance_lots": 325.0,
+      "est_cost": 33.25,
+      "financing_ratio": 0.6,
+      "ratio_pct": 112.27,
+      "note": ""
+    },
+    {
+      "stock_id": "00678",
+      "stock_name": "群益那斯達克生技",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 47.75,
+      "margin_balance_lots": 31.0,
+      "est_cost": 47.25,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.28,
+      "note": " "
+    },
+    {
       "stock_id": "3663",
       "stock_name": "鑫科",
       "market": "tpex",
@@ -1735,6 +2654,42 @@
       "financing_ratio": 0.6,
       "ratio_pct": 112.39,
       "note": ""
+    },
+    {
+      "stock_id": "009834",
+      "stock_name": "貝萊德世界黃金",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.15,
+      "margin_balance_lots": 66.0,
+      "est_cost": 14.97,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.43,
+      "note": " "
+    },
+    {
+      "stock_id": "009833",
+      "stock_name": "野村韓國科技30",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 10.33,
+      "margin_balance_lots": 229.0,
+      "est_cost": 10.21,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.45,
+      "note": " "
+    },
+    {
+      "stock_id": "00709",
+      "stock_name": "富邦歐洲",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 39.9,
+      "margin_balance_lots": 3.0,
+      "est_cost": 39.42,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.47,
+      "note": " "
     },
     {
       "stock_id": "3322",
@@ -1758,6 +2713,42 @@
       "est_cost": 70.83,
       "financing_ratio": 0.9,
       "ratio_pct": 112.56,
+      "note": " "
+    },
+    {
+      "stock_id": "009811",
+      "stock_name": "統一美國50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 13.05,
+      "margin_balance_lots": 36.0,
+      "est_cost": 12.88,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.58,
+      "note": " "
+    },
+    {
+      "stock_id": "00730",
+      "stock_name": "富邦臺灣優質高息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 26.4,
+      "margin_balance_lots": 4.0,
+      "est_cost": 26.0,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.81,
+      "note": " "
+    },
+    {
+      "stock_id": "00908",
+      "stock_name": "富邦入息REITs+",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.21,
+      "margin_balance_lots": 1.0,
+      "est_cost": 14.98,
+      "financing_ratio": 0.9,
+      "ratio_pct": 112.82,
       "note": " "
     },
     {
@@ -1845,6 +2836,18 @@
       "note": " "
     },
     {
+      "stock_id": "00965",
+      "stock_name": "元大航太防衛科技",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 24.63,
+      "margin_balance_lots": 415.0,
+      "est_cost": 24.19,
+      "financing_ratio": 0.9,
+      "ratio_pct": 113.15,
+      "note": " "
+    },
+    {
       "stock_id": "2493",
       "stock_name": "揚博",
       "market": "twse",
@@ -1905,6 +2908,18 @@
       "note": ""
     },
     {
+      "stock_id": "4933",
+      "stock_name": "友輝",
+      "market": "tpex",
+      "industry": "光電業",
+      "close_price": 31.8,
+      "margin_balance_lots": 573.0,
+      "est_cost": 46.52,
+      "financing_ratio": 0.6,
+      "ratio_pct": 113.92,
+      "note": ""
+    },
+    {
       "stock_id": "4958",
       "stock_name": "臻鼎-KY",
       "market": "twse",
@@ -1914,6 +2929,30 @@
       "est_cost": 383.99,
       "financing_ratio": 0.6,
       "ratio_pct": 113.94,
+      "note": " "
+    },
+    {
+      "stock_id": "00920",
+      "stock_name": "富邦ESG綠色電力",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 22.01,
+      "margin_balance_lots": 36.0,
+      "est_cost": 21.46,
+      "financing_ratio": 0.9,
+      "ratio_pct": 113.96,
+      "note": " "
+    },
+    {
+      "stock_id": "009827",
+      "stock_name": "玉山未來全球算力",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 9.68,
+      "margin_balance_lots": 1428.0,
+      "est_cost": 9.43,
+      "financing_ratio": 0.9,
+      "ratio_pct": 114.0,
       "note": " "
     },
     {
@@ -1929,6 +2968,18 @@
       "note": ""
     },
     {
+      "stock_id": "2025",
+      "stock_name": "千興",
+      "market": "twse",
+      "industry": "鋼鐵工業",
+      "close_price": 8.61,
+      "margin_balance_lots": 1357.0,
+      "est_cost": 12.56,
+      "financing_ratio": 0.6,
+      "ratio_pct": 114.27,
+      "note": " "
+    },
+    {
       "stock_id": "6538",
       "stock_name": "倉和",
       "market": "tpex",
@@ -1941,6 +2992,18 @@
       "note": "11     C"
     },
     {
+      "stock_id": "009831",
+      "stock_name": "FT核心AI電力算力",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 9.04,
+      "margin_balance_lots": 536.0,
+      "est_cost": 8.77,
+      "financing_ratio": 0.9,
+      "ratio_pct": 114.51,
+      "note": " "
+    },
+    {
       "stock_id": "2426",
       "stock_name": "鼎元",
       "market": "twse",
@@ -1950,6 +3013,18 @@
       "est_cost": 76.79,
       "financing_ratio": 0.6,
       "ratio_pct": 114.59,
+      "note": " "
+    },
+    {
+      "stock_id": "009830",
+      "stock_name": "中信金屬及礦業",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 10.01,
+      "margin_balance_lots": 7.0,
+      "est_cost": 9.7,
+      "financing_ratio": 0.9,
+      "ratio_pct": 114.62,
       "note": " "
     },
     {
@@ -1974,6 +3049,18 @@
       "est_cost": 24.61,
       "financing_ratio": 0.6,
       "ratio_pct": 114.78,
+      "note": " "
+    },
+    {
+      "stock_id": "00960",
+      "stock_name": "野村全球航運龍頭",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 22.29,
+      "margin_balance_lots": 61.0,
+      "est_cost": 21.58,
+      "financing_ratio": 0.9,
+      "ratio_pct": 114.79,
       "note": " "
     },
     {
@@ -2013,6 +3100,42 @@
       "note": " "
     },
     {
+      "stock_id": "00882",
+      "stock_name": "中信中國高股息",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 15.7,
+      "margin_balance_lots": 2038.0,
+      "est_cost": 15.15,
+      "financing_ratio": 0.9,
+      "ratio_pct": 115.14,
+      "note": " "
+    },
+    {
+      "stock_id": "009801",
+      "stock_name": "中信美國創新科技",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 10.86,
+      "margin_balance_lots": 45.0,
+      "est_cost": 10.48,
+      "financing_ratio": 0.9,
+      "ratio_pct": 115.18,
+      "note": " "
+    },
+    {
+      "stock_id": "3150",
+      "stock_name": "鈺寶-創",
+      "market": "twse",
+      "industry": "電子工業",
+      "close_price": 10.05,
+      "margin_balance_lots": 230.0,
+      "est_cost": 14.54,
+      "financing_ratio": 0.6,
+      "ratio_pct": 115.23,
+      "note": " "
+    },
+    {
       "stock_id": "3016",
       "stock_name": "嘉晶",
       "market": "twse",
@@ -2022,6 +3145,18 @@
       "est_cost": 104.93,
       "financing_ratio": 0.6,
       "ratio_pct": 115.32,
+      "note": " "
+    },
+    {
+      "stock_id": "00916",
+      "stock_name": "國泰全球品牌50",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 28.02,
+      "margin_balance_lots": 186.0,
+      "est_cost": 26.99,
+      "financing_ratio": 0.9,
+      "ratio_pct": 115.34,
       "note": " "
     },
     {
@@ -2035,6 +3170,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 115.35,
       "note": "X"
+    },
+    {
+      "stock_id": "009819",
+      "stock_name": "中信數據及電力",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 9.77,
+      "margin_balance_lots": 2207.0,
+      "est_cost": 9.41,
+      "financing_ratio": 0.9,
+      "ratio_pct": 115.38,
+      "note": " "
     },
     {
       "stock_id": "1809",
@@ -2118,6 +3265,18 @@
       "est_cost": 39.7,
       "financing_ratio": 0.6,
       "ratio_pct": 116.09,
+      "note": " "
+    },
+    {
+      "stock_id": "00851",
+      "stock_name": "台新全球AI",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 64.85,
+      "margin_balance_lots": 5.0,
+      "est_cost": 61.94,
+      "financing_ratio": 0.9,
+      "ratio_pct": 116.33,
       "note": " "
     },
     {
@@ -2313,6 +3472,18 @@
       "note": " "
     },
     {
+      "stock_id": "00714",
+      "stock_name": "群益道瓊美國地產",
+      "market": "twse",
+      "industry": "ETF",
+      "close_price": 22.92,
+      "margin_balance_lots": 7.0,
+      "est_cost": 21.63,
+      "financing_ratio": 0.9,
+      "ratio_pct": 117.75,
+      "note": " "
+    },
+    {
       "stock_id": "2472",
       "stock_name": "立隆電",
       "market": "twse",
@@ -2322,6 +3493,18 @@
       "est_cost": 187.51,
       "financing_ratio": 0.6,
       "ratio_pct": 117.77,
+      "note": " "
+    },
+    {
+      "stock_id": "2239",
+      "stock_name": "英利-KY",
+      "market": "twse",
+      "industry": "汽車工業",
+      "close_price": 13.1,
+      "margin_balance_lots": 1062.0,
+      "est_cost": 18.5,
+      "financing_ratio": 0.6,
+      "ratio_pct": 118.0,
       "note": " "
     },
     {
@@ -2395,6 +3578,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 118.46,
       "note": ""
+    },
+    {
+      "stock_id": "6552",
+      "stock_name": "易華電",
+      "market": "twse",
+      "industry": "半導體業",
+      "close_price": 16.0,
+      "margin_balance_lots": 911.0,
+      "est_cost": 22.49,
+      "financing_ratio": 0.6,
+      "ratio_pct": 118.55,
+      "note": " "
     },
     {
       "stock_id": "2351",
@@ -2493,6 +3688,42 @@
       "note": ""
     },
     {
+      "stock_id": "6160",
+      "stock_name": "欣技",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "close_price": 10.35,
+      "margin_balance_lots": 180.0,
+      "est_cost": 14.5,
+      "financing_ratio": 0.6,
+      "ratio_pct": 118.97,
+      "note": "OX"
+    },
+    {
+      "stock_id": "1617",
+      "stock_name": "榮星",
+      "market": "twse",
+      "industry": "電器電纜",
+      "close_price": 14.2,
+      "margin_balance_lots": 1704.0,
+      "est_cost": 19.83,
+      "financing_ratio": 0.6,
+      "ratio_pct": 119.37,
+      "note": " "
+    },
+    {
+      "stock_id": "3437",
+      "stock_name": "榮創",
+      "market": "twse",
+      "industry": "電子工業",
+      "close_price": 13.8,
+      "margin_balance_lots": 2314.0,
+      "est_cost": 19.26,
+      "financing_ratio": 0.6,
+      "ratio_pct": 119.41,
+      "note": " "
+    },
+    {
       "stock_id": "2340",
       "stock_name": "台亞",
       "market": "twse",
@@ -2517,6 +3748,18 @@
       "note": " "
     },
     {
+      "stock_id": "9906",
+      "stock_name": "欣巴巴",
+      "market": "twse",
+      "industry": "建材營造",
+      "close_price": 26.15,
+      "margin_balance_lots": 334.0,
+      "est_cost": 36.42,
+      "financing_ratio": 0.6,
+      "ratio_pct": 119.66,
+      "note": " "
+    },
+    {
       "stock_id": "6789",
       "stock_name": "采鈺",
       "market": "twse",
@@ -2527,6 +3770,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 119.99,
       "note": " "
+    },
+    {
+      "stock_id": "5251",
+      "stock_name": "天鉞電",
+      "market": "tpex",
+      "industry": "光電業",
+      "close_price": 18.1,
+      "margin_balance_lots": 904.0,
+      "est_cost": 25.14,
+      "financing_ratio": 0.6,
+      "ratio_pct": 120.01,
+      "note": ""
     },
     {
       "stock_id": "2375",
@@ -2673,6 +3928,30 @@
       "note": "11     C"
     },
     {
+      "stock_id": "5364",
+      "stock_name": "力麗店",
+      "market": "tpex",
+      "industry": "觀光餐旅",
+      "close_price": 6.11,
+      "margin_balance_lots": 1453.0,
+      "est_cost": 8.34,
+      "financing_ratio": 0.6,
+      "ratio_pct": 122.04,
+      "note": "OX"
+    },
+    {
+      "stock_id": "4414",
+      "stock_name": "如興",
+      "market": "twse",
+      "industry": "紡織纖維",
+      "close_price": 5.77,
+      "margin_balance_lots": 616.0,
+      "est_cost": 7.88,
+      "financing_ratio": 0.6,
+      "ratio_pct": 122.07,
+      "note": " "
+    },
+    {
       "stock_id": "5244",
       "stock_name": "弘凱",
       "market": "twse",
@@ -2731,6 +4010,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 122.38,
       "note": "61      D"
+    },
+    {
+      "stock_id": "6259",
+      "stock_name": "百徽",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "close_price": 18.9,
+      "margin_balance_lots": 629.0,
+      "est_cost": 25.74,
+      "financing_ratio": 0.6,
+      "ratio_pct": 122.39,
+      "note": ""
     },
     {
       "stock_id": "3481",
@@ -2817,6 +4108,18 @@
       "note": "11   A"
     },
     {
+      "stock_id": "3313",
+      "stock_name": "斐成",
+      "market": "tpex",
+      "industry": "建材營造",
+      "close_price": 7.91,
+      "margin_balance_lots": 246.0,
+      "est_cost": 10.75,
+      "financing_ratio": 0.6,
+      "ratio_pct": 122.64,
+      "note": "OX"
+    },
+    {
       "stock_id": "1718",
       "stock_name": "中纖",
       "market": "twse",
@@ -2901,6 +4204,18 @@
       "note": ""
     },
     {
+      "stock_id": "5228",
+      "stock_name": "鈺鎧",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "close_price": 30.8,
+      "margin_balance_lots": 484.0,
+      "est_cost": 41.69,
+      "financing_ratio": 0.6,
+      "ratio_pct": 123.13,
+      "note": ""
+    },
+    {
       "stock_id": "2484",
       "stock_name": "希華",
       "market": "twse",
@@ -2911,6 +4226,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 123.35,
       "note": " "
+    },
+    {
+      "stock_id": "8924",
+      "stock_name": "大田",
+      "market": "tpex",
+      "industry": "運動休閒類",
+      "close_price": 36.4,
+      "margin_balance_lots": 652.0,
+      "est_cost": 49.15,
+      "financing_ratio": 0.6,
+      "ratio_pct": 123.43,
+      "note": ""
     },
     {
       "stock_id": "6547",
@@ -2949,6 +4276,18 @@
       "note": ""
     },
     {
+      "stock_id": "2022",
+      "stock_name": "聚亨",
+      "market": "twse",
+      "industry": "鋼鐵工業",
+      "close_price": 5.42,
+      "margin_balance_lots": 1569.0,
+      "est_cost": 7.3,
+      "financing_ratio": 0.6,
+      "ratio_pct": 123.74,
+      "note": "OX "
+    },
+    {
       "stock_id": "7769",
       "stock_name": "鴻勁",
       "market": "twse",
@@ -2973,6 +4312,18 @@
       "note": ""
     },
     {
+      "stock_id": "6498",
+      "stock_name": "久禾光",
+      "market": "tpex",
+      "industry": "光電業",
+      "close_price": 42.3,
+      "margin_balance_lots": 646.0,
+      "est_cost": 56.89,
+      "financing_ratio": 0.6,
+      "ratio_pct": 123.92,
+      "note": ""
+    },
+    {
       "stock_id": "8104",
       "stock_name": "錸寶",
       "market": "twse",
@@ -2983,6 +4334,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 123.93,
       "note": " "
+    },
+    {
+      "stock_id": "5245",
+      "stock_name": "智晶",
+      "market": "tpex",
+      "industry": "光電業",
+      "close_price": 14.0,
+      "margin_balance_lots": 568.0,
+      "est_cost": 18.8,
+      "financing_ratio": 0.6,
+      "ratio_pct": 124.08,
+      "note": ""
     },
     {
       "stock_id": "6720",
@@ -3057,6 +4420,18 @@
       "note": " "
     },
     {
+      "stock_id": "5227",
+      "stock_name": "立凱-KY",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "close_price": 22.05,
+      "margin_balance_lots": 17.0,
+      "est_cost": 29.5,
+      "financing_ratio": 0.6,
+      "ratio_pct": 124.58,
+      "note": "OX"
+    },
+    {
       "stock_id": "6265",
       "stock_name": "方土昶",
       "market": "tpex",
@@ -3067,6 +4442,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 124.6,
       "note": ""
+    },
+    {
+      "stock_id": "1587",
+      "stock_name": "吉茂",
+      "market": "twse",
+      "industry": "汽車工業",
+      "close_price": 16.5,
+      "margin_balance_lots": 1048.0,
+      "est_cost": 22.06,
+      "financing_ratio": 0.6,
+      "ratio_pct": 124.65,
+      "note": " "
     },
     {
       "stock_id": "3665",
@@ -3091,6 +4478,30 @@
       "financing_ratio": 0.6,
       "ratio_pct": 124.68,
       "note": " "
+    },
+    {
+      "stock_id": "6823",
+      "stock_name": "濾能",
+      "market": "tpex",
+      "industry": "半導體業",
+      "close_price": 41.05,
+      "margin_balance_lots": 647.0,
+      "est_cost": 54.85,
+      "financing_ratio": 0.6,
+      "ratio_pct": 124.73,
+      "note": ""
+    },
+    {
+      "stock_id": "3122",
+      "stock_name": "笙泉",
+      "market": "tpex",
+      "industry": "半導體業",
+      "close_price": 18.0,
+      "margin_balance_lots": 6.0,
+      "est_cost": 24.05,
+      "financing_ratio": 0.6,
+      "ratio_pct": 124.74,
+      "note": "OX"
     },
     {
       "stock_id": "2415",
@@ -3141,6 +4552,30 @@
       "note": " "
     },
     {
+      "stock_id": "6558",
+      "stock_name": "興能高",
+      "market": "twse",
+      "industry": "其他電子業",
+      "close_price": 16.8,
+      "margin_balance_lots": 1540.0,
+      "est_cost": 22.39,
+      "financing_ratio": 0.6,
+      "ratio_pct": 125.03,
+      "note": " "
+    },
+    {
+      "stock_id": "3011",
+      "stock_name": "今皓",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "close_price": 7.18,
+      "margin_balance_lots": 1299.0,
+      "est_cost": 9.57,
+      "financing_ratio": 0.6,
+      "ratio_pct": 125.05,
+      "note": "OX "
+    },
+    {
       "stock_id": "3027",
       "stock_name": "盛達",
       "market": "twse",
@@ -3177,6 +4612,18 @@
       "note": ""
     },
     {
+      "stock_id": "2387",
+      "stock_name": "精元",
+      "market": "twse",
+      "industry": "電腦及週邊設備業",
+      "close_price": 25.7,
+      "margin_balance_lots": 736.0,
+      "est_cost": 34.19,
+      "financing_ratio": 0.6,
+      "ratio_pct": 125.3,
+      "note": " "
+    },
+    {
       "stock_id": "3530",
       "stock_name": "晶相光",
       "market": "twse",
@@ -3186,6 +4633,18 @@
       "est_cost": 54.4,
       "financing_ratio": 0.6,
       "ratio_pct": 125.31,
+      "note": " "
+    },
+    {
+      "stock_id": "1529",
+      "stock_name": "樂事綠能",
+      "market": "twse",
+      "industry": "電機機械",
+      "close_price": 10.85,
+      "margin_balance_lots": 2743.0,
+      "est_cost": 14.42,
+      "financing_ratio": 0.6,
+      "ratio_pct": 125.36,
       "note": " "
     },
     {
@@ -3256,6 +4715,18 @@
       "close_price": 31.9,
       "margin_balance_lots": 5124.0,
       "est_cost": 42.32,
+      "financing_ratio": 0.6,
+      "ratio_pct": 125.64,
+      "note": " "
+    },
+    {
+      "stock_id": "2483",
+      "stock_name": "百容",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "close_price": 23.55,
+      "margin_balance_lots": 1214.0,
+      "est_cost": 31.24,
       "financing_ratio": 0.6,
       "ratio_pct": 125.64,
       "note": " "
@@ -3357,6 +4828,18 @@
       "note": " "
     },
     {
+      "stock_id": "2460",
+      "stock_name": "建通",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "close_price": 22.75,
+      "margin_balance_lots": 102.0,
+      "est_cost": 30.05,
+      "financing_ratio": 0.6,
+      "ratio_pct": 126.18,
+      "note": "OX "
+    },
+    {
       "stock_id": "6654",
       "stock_name": "天正國際",
       "market": "tpex",
@@ -3391,6 +4874,30 @@
       "financing_ratio": 0.6,
       "ratio_pct": 126.49,
       "note": "11   A"
+    },
+    {
+      "stock_id": "4543",
+      "stock_name": "萬在",
+      "market": "tpex",
+      "industry": "電機機械",
+      "close_price": 20.7,
+      "margin_balance_lots": 829.0,
+      "est_cost": 27.27,
+      "financing_ratio": 0.6,
+      "ratio_pct": 126.53,
+      "note": ""
+    },
+    {
+      "stock_id": "3284",
+      "stock_name": "太普高",
+      "market": "tpex",
+      "industry": "其他",
+      "close_price": 14.2,
+      "margin_balance_lots": 1179.0,
+      "est_cost": 18.67,
+      "financing_ratio": 0.6,
+      "ratio_pct": 126.73,
+      "note": ""
     },
     {
       "stock_id": "7712",
@@ -3429,6 +4936,66 @@
       "note": ""
     },
     {
+      "stock_id": "3390",
+      "stock_name": "旭軟",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "close_price": 16.3,
+      "margin_balance_lots": 1785.0,
+      "est_cost": 21.39,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.0,
+      "note": ""
+    },
+    {
+      "stock_id": "4999",
+      "stock_name": "鑫禾",
+      "market": "twse",
+      "industry": "電子工業",
+      "close_price": 13.1,
+      "margin_balance_lots": 290.0,
+      "est_cost": 17.19,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.01,
+      "note": " "
+    },
+    {
+      "stock_id": "6441",
+      "stock_name": "廣錠",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "close_price": 17.5,
+      "margin_balance_lots": 570.0,
+      "est_cost": 22.95,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.09,
+      "note": ""
+    },
+    {
+      "stock_id": "2014",
+      "stock_name": "中鴻",
+      "market": "twse",
+      "industry": "鋼鐵工業",
+      "close_price": 12.7,
+      "margin_balance_lots": 499.0,
+      "est_cost": 16.65,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.13,
+      "note": "OX "
+    },
+    {
+      "stock_id": "1473",
+      "stock_name": "台南",
+      "market": "twse",
+      "industry": "紡織纖維",
+      "close_price": 14.8,
+      "margin_balance_lots": 887.0,
+      "est_cost": 19.39,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.21,
+      "note": " "
+    },
+    {
       "stock_id": "4139",
       "stock_name": "馬光-KY",
       "market": "tpex",
@@ -3441,6 +5008,18 @@
       "note": "11OX   C"
     },
     {
+      "stock_id": "4972",
+      "stock_name": "湯石照明",
+      "market": "tpex",
+      "industry": "光電業",
+      "close_price": 10.45,
+      "margin_balance_lots": 74.0,
+      "est_cost": 13.69,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.24,
+      "note": "11     C"
+    },
+    {
       "stock_id": "3532",
       "stock_name": "台勝科",
       "market": "twse",
@@ -3451,6 +5030,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 127.28,
       "note": " "
+    },
+    {
+      "stock_id": "8024",
+      "stock_name": "佑華",
+      "market": "tpex",
+      "industry": "半導體業",
+      "close_price": 9.78,
+      "margin_balance_lots": 32.0,
+      "est_cost": 12.8,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.34,
+      "note": "OX"
     },
     {
       "stock_id": "6138",
@@ -3501,6 +5092,18 @@
       "note": " "
     },
     {
+      "stock_id": "6292",
+      "stock_name": "迅德",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "close_price": 45.65,
+      "margin_balance_lots": 393.0,
+      "est_cost": 59.71,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.43,
+      "note": ""
+    },
+    {
       "stock_id": "6664",
       "stock_name": "群翊",
       "market": "tpex",
@@ -3547,6 +5150,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 127.59,
       "note": " "
+    },
+    {
+      "stock_id": "6294",
+      "stock_name": "智基",
+      "market": "tpex",
+      "industry": "文化創意業",
+      "close_price": 21.3,
+      "margin_balance_lots": 87.0,
+      "est_cost": 27.82,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.62,
+      "note": "11     C"
     },
     {
       "stock_id": "2356",
@@ -3618,6 +5233,18 @@
       "est_cost": 124.33,
       "financing_ratio": 0.6,
       "ratio_pct": 127.76,
+      "note": " "
+    },
+    {
+      "stock_id": "5907",
+      "stock_name": "大洋-KY",
+      "market": "twse",
+      "industry": "貿易百貨",
+      "close_price": 3.43,
+      "margin_balance_lots": 5228.0,
+      "est_cost": 4.47,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.8,
       "note": " "
     },
     {
@@ -3705,6 +5332,42 @@
       "note": " "
     },
     {
+      "stock_id": "9928",
+      "stock_name": "中視",
+      "market": "twse",
+      "industry": "其他",
+      "close_price": 12.0,
+      "margin_balance_lots": 167.0,
+      "est_cost": 15.63,
+      "financing_ratio": 0.6,
+      "ratio_pct": 127.99,
+      "note": " "
+    },
+    {
+      "stock_id": "6616",
+      "stock_name": "特昇-KY",
+      "market": "tpex",
+      "industry": "居家生活類",
+      "close_price": 6.26,
+      "margin_balance_lots": 920.0,
+      "est_cost": 8.15,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.01,
+      "note": "11     C"
+    },
+    {
+      "stock_id": "2754",
+      "stock_name": "亞洲藏壽司",
+      "market": "tpex",
+      "industry": "觀光餐旅",
+      "close_price": 49.05,
+      "margin_balance_lots": 189.0,
+      "est_cost": 63.83,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.08,
+      "note": "11     C"
+    },
+    {
       "stock_id": "1905",
       "stock_name": "華紙",
       "market": "twse",
@@ -3714,6 +5377,18 @@
       "est_cost": 12.14,
       "financing_ratio": 0.6,
       "ratio_pct": 128.1,
+      "note": " "
+    },
+    {
+      "stock_id": "3229",
+      "stock_name": "晟鈦",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "close_price": 30.95,
+      "margin_balance_lots": 720.0,
+      "est_cost": 40.21,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.29,
       "note": " "
     },
     {
@@ -3729,6 +5404,18 @@
       "note": " "
     },
     {
+      "stock_id": "4552",
+      "stock_name": "力達-KY",
+      "market": "twse",
+      "industry": "電機機械",
+      "close_price": 11.1,
+      "margin_balance_lots": 1224.0,
+      "est_cost": 14.41,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.36,
+      "note": " "
+    },
+    {
       "stock_id": "3630",
       "stock_name": "新鉅科",
       "market": "tpex",
@@ -3739,6 +5426,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 128.45,
       "note": ""
+    },
+    {
+      "stock_id": "6728",
+      "stock_name": "上洋",
+      "market": "tpex",
+      "industry": "居家生活類",
+      "close_price": 81.5,
+      "margin_balance_lots": 76.0,
+      "est_cost": 105.72,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.48,
+      "note": "11     C"
     },
     {
       "stock_id": "2489",
@@ -3753,6 +5452,18 @@
       "note": " "
     },
     {
+      "stock_id": "6494",
+      "stock_name": "九齊",
+      "market": "tpex",
+      "industry": "半導體業",
+      "close_price": 36.05,
+      "margin_balance_lots": 699.0,
+      "est_cost": 46.75,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.52,
+      "note": ""
+    },
+    {
       "stock_id": "6153",
       "stock_name": "嘉聯益",
       "market": "twse",
@@ -3763,6 +5474,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 128.56,
       "note": " "
+    },
+    {
+      "stock_id": "8085",
+      "stock_name": "福華",
+      "market": "tpex",
+      "industry": "其他電子類",
+      "close_price": 11.15,
+      "margin_balance_lots": 368.0,
+      "est_cost": 14.45,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.6,
+      "note": "OX"
     },
     {
       "stock_id": "4960",
@@ -3849,6 +5572,18 @@
       "note": ""
     },
     {
+      "stock_id": "6735",
+      "stock_name": "美達科技",
+      "market": "tpex",
+      "industry": "其他電子類",
+      "close_price": 45.6,
+      "margin_balance_lots": 469.0,
+      "est_cost": 58.97,
+      "financing_ratio": 0.6,
+      "ratio_pct": 128.89,
+      "note": ""
+    },
+    {
       "stock_id": "2104",
       "stock_name": "國際中橡",
       "market": "twse",
@@ -3897,6 +5632,18 @@
       "note": " "
     },
     {
+      "stock_id": "3465",
+      "stock_name": "進泰電子",
+      "market": "tpex",
+      "industry": "其他電子類",
+      "close_price": 21.85,
+      "margin_balance_lots": 875.0,
+      "est_cost": 28.22,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.03,
+      "note": "11     C"
+    },
+    {
       "stock_id": "1309",
       "stock_name": "台達化",
       "market": "twse",
@@ -3918,6 +5665,30 @@
       "est_cost": 37.52,
       "financing_ratio": 0.6,
       "ratio_pct": 129.06,
+      "note": " "
+    },
+    {
+      "stock_id": "6118",
+      "stock_name": "建達",
+      "market": "tpex",
+      "industry": "電子通路業",
+      "close_price": 11.2,
+      "margin_balance_lots": 1607.0,
+      "est_cost": 14.46,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.07,
+      "note": ""
+    },
+    {
+      "stock_id": "3043",
+      "stock_name": "科風",
+      "market": "twse",
+      "industry": "電子工業",
+      "close_price": 15.1,
+      "margin_balance_lots": 733.0,
+      "est_cost": 19.5,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.08,
       "note": " "
     },
     {
@@ -3943,6 +5714,30 @@
       "financing_ratio": 0.6,
       "ratio_pct": 129.11,
       "note": " "
+    },
+    {
+      "stock_id": "8410",
+      "stock_name": "森田",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "close_price": 20.8,
+      "margin_balance_lots": 411.0,
+      "est_cost": 26.85,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.12,
+      "note": "11     C"
+    },
+    {
+      "stock_id": "2429",
+      "stock_name": "銘旺科",
+      "market": "twse",
+      "industry": "電子工業",
+      "close_price": 23.6,
+      "margin_balance_lots": 49.0,
+      "est_cost": 30.45,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.17,
+      "note": "OX "
     },
     {
       "stock_id": "3346",
@@ -4005,6 +5800,30 @@
       "note": " "
     },
     {
+      "stock_id": "6276",
+      "stock_name": "安鈦克",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "close_price": 15.45,
+      "margin_balance_lots": 111.0,
+      "est_cost": 19.9,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.4,
+      "note": "OX"
+    },
+    {
+      "stock_id": "6021",
+      "stock_name": "美好證",
+      "market": "tpex",
+      "industry": "金融業",
+      "close_price": 39.2,
+      "margin_balance_lots": 452.0,
+      "est_cost": 50.49,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.41,
+      "note": "X"
+    },
+    {
       "stock_id": "6617",
       "stock_name": "共信-KY",
       "market": "tpex",
@@ -4014,6 +5833,42 @@
       "est_cost": 119.63,
       "financing_ratio": 0.6,
       "ratio_pct": 129.42,
+      "note": ""
+    },
+    {
+      "stock_id": "1806",
+      "stock_name": "冠軍",
+      "market": "twse",
+      "industry": "玻璃陶瓷",
+      "close_price": 6.02,
+      "margin_balance_lots": 1982.0,
+      "est_cost": 7.75,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.49,
+      "note": " "
+    },
+    {
+      "stock_id": "3623",
+      "stock_name": "富晶通",
+      "market": "tpex",
+      "industry": "光電業",
+      "close_price": 19.2,
+      "margin_balance_lots": 502.0,
+      "est_cost": 24.7,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.53,
+      "note": ""
+    },
+    {
+      "stock_id": "3114",
+      "stock_name": "好德",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "close_price": 28.3,
+      "margin_balance_lots": 887.0,
+      "est_cost": 36.41,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.55,
       "note": ""
     },
     {
@@ -4063,6 +5918,18 @@
       "financing_ratio": 0.6,
       "ratio_pct": 129.91,
       "note": ""
+    },
+    {
+      "stock_id": "1340",
+      "stock_name": "勝悅-KY",
+      "market": "twse",
+      "industry": "塑膠工業",
+      "close_price": 3.93,
+      "margin_balance_lots": 1241.0,
+      "est_cost": 5.04,
+      "financing_ratio": 0.6,
+      "ratio_pct": 129.92,
+      "note": " "
     },
     {
       "stock_id": "1810",
