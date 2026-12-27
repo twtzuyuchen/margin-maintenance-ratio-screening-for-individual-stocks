@@ -181,5 +181,86 @@ class TestParsingAndFetch(unittest.TestCase):
         self.assertIsNone(mod.fetch_index_closes(TODAY, get_json=fake_get))
 
 
+class TestVixPanicTrigger(unittest.TestCase):
+    VIX_DAY = TODAY - timedelta(days=1)
+
+    def test_vix_40_alone_triggers(self):
+        closes = closes_series([100, 100, 100, 100, 100, 99])  # 台股只跌 1%
+        d = mod.decide(TODAY, closes, RECENT, None, vix=(self.VIX_DAY, 40.0))
+        self.assertTrue(d["should_run"])
+        self.assertEqual(d["reason"], "vix_panic")
+        self.assertEqual(d["new_state"]["last_reason"], "vix_panic")
+        self.assertEqual(d["new_state"]["last_crash_trigger_date"],
+                         TODAY.isoformat())
+
+    def test_vix_30_plus_twii_minus_5pct_triggers(self):
+        closes = closes_series([100, 99, 98, 97, 96, 95])
+        d = mod.decide(TODAY, closes, RECENT, None, vix=(self.VIX_DAY, 30.0))
+        self.assertTrue(d["should_run"])
+        self.assertEqual(d["reason"], "vix_panic")
+
+    def test_vix_30_but_twii_only_minus_4_9pct_no_trigger(self):
+        closes = closes_series([100, 99, 98, 97, 96, 95.1])
+        d = mod.decide(TODAY, closes, RECENT, None, vix=(self.VIX_DAY, 30.0))
+        self.assertFalse(d["should_run"])
+
+    def test_vix_29_9_plus_twii_minus_6pct_no_trigger(self):
+        closes = closes_series([100, 99, 98, 96, 95, 94])
+        d = mod.decide(TODAY, closes, RECENT, None, vix=(self.VIX_DAY, 29.9))
+        self.assertFalse(d["should_run"])
+
+    def test_vix_14_is_not_a_signal(self):
+        closes = closes_series([100] * 6)
+        d = mod.decide(TODAY, closes, RECENT, None, vix=(self.VIX_DAY, 14.0))
+        self.assertFalse(d["should_run"])
+
+    def test_stale_vix_ignored(self):
+        closes = closes_series([100, 100, 100, 100, 100, 99])
+        d = mod.decide(TODAY, closes, RECENT, None,
+                       vix=(TODAY - timedelta(days=14), 45.0))
+        self.assertFalse(d["should_run"])
+
+    def test_no_vix_data_crash_still_triggers(self):
+        closes = closes_series([100, 99, 98, 96, 94, 92])
+        d = mod.decide(TODAY, closes, RECENT, None, vix=None)
+        self.assertTrue(d["should_run"])
+        self.assertEqual(d["reason"], "crash")
+
+    def test_crash_takes_precedence_over_vix(self):
+        closes = closes_series([100, 99, 98, 96, 94, 92])
+        d = mod.decide(TODAY, closes, RECENT, None, vix=(self.VIX_DAY, 45.0))
+        self.assertEqual(d["reason"], "crash")
+
+    def test_vix_shares_cooldown_with_crash(self):
+        closes = closes_series([100] * 11 + [99])
+        last_crash = closes[-6][0]
+        d = mod.decide(TODAY, closes,
+                       state(TODAY - timedelta(days=5), last_crash), None,
+                       vix=(self.VIX_DAY, 45.0))
+        self.assertFalse(d["should_run"])
+        self.assertEqual(d["reason"], "cooldown")
+
+    def test_parse_cboe_vix_csv(self):
+        series = mod.parse_cboe_vix_csv(
+            "DATE,OPEN,HIGH,LOW,CLOSE\n"
+            "12/22/2026,15.0,16.0,14.5,15.68\n"
+            "12/23/2026,15.68,15.69,14.69,14.83\n")
+        self.assertEqual(series[-1], (date(2026, 12, 23), 14.83))
+
+    def test_fetch_vix_falls_back_to_cboe(self):
+        def boom(url):
+            raise OSError("blocked")
+        v = mod.fetch_vix(
+            get_json=boom,
+            get_text=lambda url: "DATE,OPEN,HIGH,LOW,CLOSE\n"
+                                 "12/23/2026,1,1,1,31.5\n")
+        self.assertEqual(v, (date(2026, 12, 23), 31.5))
+
+    def test_fetch_vix_both_fail_returns_none(self):
+        def boom(url):
+            raise OSError("down")
+        self.assertIsNone(mod.fetch_vix(get_json=boom, get_text=boom))
+
+
 if __name__ == "__main__":
     unittest.main()

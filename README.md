@@ -160,14 +160,21 @@ git push
 
 - **接續**：上一輪掃描未完成（`docs/scan_state.json` 檢查點未完成）→
   接續未處理股票，閘門不擋。
-- **崩盤觸發**：加權指數收盤較 5 個交易日前跌幅 ≥ 8%，且距上次崩盤觸發
-  已超過 10 個交易日冷卻（避免跌勢中天天全量掃描）。指數資料抓 Yahoo
-  Finance（^TWII），失敗時 fallback 台灣證交所 FMTQIK。
+- **崩盤觸發**：加權指數收盤較 5 個交易日前跌幅 ≥ 8%。
+- **VIX 恐慌觸發**：美股 VIX 最近一個已收盤交易日 ≥ 40，或 VIX ≥ 30
+  且加權指數 5 個交易日跌幅 ≥ 5%。全球恐慌時融資斷頭風險升高，
+  提前掃描不必等台股跌滿 8%。
+- 上述兩種觸發共用 10 個交易日冷卻（避免跌勢／恐慌中天天全量掃描）。
+  加權指數抓 Yahoo Finance（^TWII）、失敗 fallback 台灣證交所 FMTQIK；
+  VIX 抓 Yahoo（^VIX）、失敗 fallback CBOE 官方 CSV，抓不到或超過
+  7 天未更新就忽略 VIX 條件、其餘規則照常。
 - **保底**：距上次啟動新一輪掃描 ≥ 30 天（含首次無狀態紀錄）→ 跑一次，
   確保資料不至於無限期過舊、程式也定期被驗證還活著。保底執行不會重置
   崩盤冷卻。
 
-觸發狀態記錄在 `docs/trigger_state.json`（上次啟動日、上次崩盤觸發日、原因），
+VIX 門檻的依據（2026-12-27 回測，Yahoo 日資料）：VIX 衝破 40 後台股未來 12 個月中位數 +31.2%（2000 年後、前一美股交易日 VIX 口徑），衝破 30 的後續報酬也偏高但較弱、且單獨出現太頻繁（冷卻後約每年 3.3 次），故 30 須搭配台股已跌 5%。反之「VIX 跌到 14 賣出」不成立（跌破 14 後標普未來 12 個月中位數仍 +10.5%），所以 VIX 在這裡只決定要不要提前掃描，不產生買賣訊號。
+
+觸發狀態記錄在 `docs/trigger_state.json`（上次啟動日、上次崩盤／VIX 觸發日、原因），
 啟動新一輪時寫入、隨掃描結果一起 commit；掃描失敗時狀態不會被提交，
 隔天重新判定。手動觸發（`workflow_dispatch`）永遠執行，不受閘門限制，
 也不更新觸發狀態。
@@ -194,14 +201,14 @@ python scripts/fetch_margin_ratio.py
 .
 ├── .github/workflows/update.yml   # GitHub Actions 排程設定
 ├── scripts/fetch_margin_ratio.py  # 主程式：抓資料、估算、產生網頁
-├── scripts/check_trigger.py       # 觸發閘門：崩盤跌 8% / 30 天保底 / 接續判定
+├── scripts/check_trigger.py       # 觸發閘門：崩盤跌 8% / VIX 恐慌 / 30 天保底 / 接續判定
 ├── requirements.txt
 ├── docs/                          # GitHub Pages 網站根目錄（自動產生/更新）
 │   ├── index.html                 # 篩選結果網頁
 │   ├── margin_ratio_alert.csv     # 篩選結果 CSV
 │   ├── margin_ratio_alert.json    # 篩選結果 JSON
 │   ├── scan_state.json            # 掃描檢查點（部分結果接續用）
-│   └── trigger_state.json         # 觸發狀態（上次啟動/崩盤觸發日）
+│   └── trigger_state.json         # 觸發狀態（上次啟動/崩盤或 VIX 觸發日）
 └── README.md
 ```
 
